@@ -1,0 +1,66 @@
+{
+  "generator": "Android r4 src/services/crypto.ts (unverändert, nur Import von ./wallet durch Stub ersetzt)",
+  "abandon": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+  "entries": [
+    {
+      "label": "v2 (alt, XOR) raw seed",
+      "path": "m/44'/0'/0'/0/0",
+      "password": "kurz-pw8",
+      "encryptedMnemonic": "v2:0102030405060708090a0b0c0d0e0f10:cfb4a156894f804a36ed292e3c453c364f9abf73c92826a0b1ab4de02f4ff7530a19ff11b52fddcbc7dd2d79c5246444d0eb99f2ab7fc3dbc65a5f90d7f2422fa960649d5e022b2b22a77751d6905b9cd0b1072064b25daefd5979655e",
+      "expect": {
+        "mnemonic": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+        "passphrase": ""
+      }
+    },
+    {
+      "label": "v2 JSON",
+      "path": "kallubi",
+      "password": "kurz-pw8",
+      "encryptedMnemonic": "v2:0102030405060708090a0b0c0d0e0f10:d5f4ad56884d81043eec6a7a7a4b3077409cb1738d262ae1bead43e06b41fb12051ff111f121d18ac8db2379812a6805dfed97f2ef71cf9ac95c519093fc4e6ea6666a9d1a0c276a2da17951929e57dddfb7092020bc51eff25f797e0aaa49ed3d103cc39710c0baffcca76e34215f855839a624b9f69af7b240eb74",
+      "expect": {
+        "mnemonic": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+        "passphrase": ""
+      }
+    },
+    {
+      "label": "v3 (PBKDF2 50k)",
+      "path": "m/44'/0'/0'/0/0",
+      "password": "kurz-pw8",
+      "encryptedMnemonic": "v3:74d182fec0956a7eff0c2bc918f787be:1c900a2c7caeb93de0edeaf4:742736e89516bf4fac0622065138dea9345bbf891ceb0eab5081c1775c8a26eaf6e68ed811e8a60d37b5c7fcd55b26a0152f8ac249da2cae0fc6d7fbf5e338d49f14fa6c4f17ba632352185b1f33fc467bcdb314c69e816892d49539cf77931561d06a746b0b1860f1516011da176fca2d07443328178f726c4c2ed45cf59e826d20b52ab91b72a9d608e534",
+      "expect": {
+        "mnemonic": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+        "passphrase": ""
+      }
+    },
+    {
+      "label": "v3 raw seed",
+      "path": "m/44'/236'/0'/0/0",
+      "password": "kurz-pw8",
+      "encryptedMnemonic": "v3:3e309b8078f1966122b762a4b6b57088:8c56a5e56bd09093809cb06f:217c3c9fe08eebde6db0f4725d5096388b366b19850de7103356e2473e9c34e3f90a0cde4f4010f29ee771a72883803de5bb34bcef2dbb084021fe401ff41bb131c3e1a074db45756aa873729acfec4612b5845d714a3a0dfbdd85984d26d25f74fb0a49f8978d0042624d5f10",
+      "expect": {
+        "mnemonic": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+        "passphrase": ""
+      }
+    },
+    {
+      "label": "v4 (scrypt 2^15)",
+      "path": "m/44'/0'/0'/0/0",
+      "password": "ein-langes-Passwort-2026",
+      "encryptedMnemonic": "v4:15:8:1:4e1ea4b1c41158c7e919ed0e0d2db384:92202ce82cfb83c12d68b7c0:18cbe0f0dcf2fe682551da3a1015f583926bbb1ae3bd341666506ec25d8d4c470f39fe64d80d9534b21f7d80d948b44880f2d216808e3e2054c3ce87e998831687e20892e66c21ad51ce84769433385588c30257c8ec07fd24d275a588b0de6ace4a36c48d2a264d80ed1f441d777c415090d8e389bd4a36151121464cee332c1fba8f4a2ee839b90bfef15b",
+      "expect": {
+        "mnemonic": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+        "passphrase": ""
+      }
+    },
+    {
+      "label": "v4 mit Extra-Wort",
+      "path": "kallubi",
+      "password": "ein-langes-Passwort-2026",
+      "encryptedMnemonic": "v4:15:8:1:6690884caac2ce692dbe6018f7855db7:1790e9bc7d9f732be696acab:1f6354f080e7b17bdcb8771fdb412836266a8ee78ca07f53f91407ba85ebe1f47c3e6e858f983d317679be558803e3c6144364c478a48bc918b26fcff5f7a7c00f0813d6eab8ec7df3a5030489ee6974a1dd3ce23d6a7c7a48b7765fbb824053a275ee50c4c293edc537ba66b6808cd49e7e263af74eef54ad7e33c4993d285173d7c4d93bfc118dea56c794b3ec57d5c5",
+      "expect": {
+        "mnemonic": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+        "passphrase": "extra"
+      }
+    }
+  ]
+}

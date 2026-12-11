@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; frame-src 'none'" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Kallubi Wallet</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body class="locked">
+<!-- Icons (inline SVG, keine externen Dateien) -->
+<svg class="u1" width="0" height="0" aria-hidden="true">
+  <defs>
+    <linearGradient id="kgold" gradientUnits="userSpaceOnUse" x1="0" y1="5" x2="0" y2="95">
+      <stop offset="0" stop-color="#fde29c"/><stop offset=".11" stop-color="#fbdd95"/><stop offset=".28" stop-color="#efc472"/>
+      <stop offset=".5" stop-color="#e2b15c"/><stop offset=".67" stop-color="#c89546"/><stop offset=".83" stop-color="#a57532"/><stop offset="1" stop-color="#986d2e"/>
+    </linearGradient>
+  </defs>
+  <symbol id="klogo" viewBox="16.8 -4.35 80.43 109.65"><path fill="url(#kgold)" d="M40.7 5.65 26.8 20.46 26.8 52.8 40.7 38.14zM80.63 20.8 61.76 20.8 26.8 58.76 26.8 95.3 40.7 80.54 40.7 62.64zM57.4 50.95 47.26 61.75 66.96 83 87.23 83z"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24"><path d="M7 17L17 7M9 7h8v8"/></symbol>
+  <symbol id="i-recv" viewBox="0 0 24 24"><path d="M17 7L7 17M15 17H7V9"/></symbol>
+  <symbol id="i-hist" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></symbol>
+  <symbol id="i-swap" viewBox="0 0 24 24"><path d="M7 4L3 8l4 4M3 8h14M17 20l4-4-4-4M21 16H7"/></symbol>
+  <symbol id="i-out" viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+  <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8" cy="15" r="4"/><path d="M10.8 12.2L20 3M16 7l3 3"/></symbol>
+  <symbol id="i-seed" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M12 12v6M9 15l3 3 3-3"/></symbol>
+  <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M21 12a9 9 0 1 1-3-6.7L21 8M21 3v5h-5"/></symbol>
+  <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
+  <symbol id="i-qr" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><path d="M14 14h3v3M21 14v7h-4M17 21h0"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></symbol>
+  <symbol id="i-tx" viewBox="0 0 24 24"><path d="M7 7h11l-3-3M17 17H6l3 3"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M5 4a2 2 0 0 1 2-2h12v18H7a2 2 0 0 0-2 2z"/><path d="M5 20V4"/><circle cx="12" cy="9" r="2.5"/><path d="M8.5 15c.8-1.8 2-2.6 3.5-2.6s2.7.8 3.5 2.6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4h6v6M20 4l-9 9"/><path d="M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-chev" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M8 12h.01M12 12h.01M16 12h.01"/></symbol>
+  <symbol id="i-palette" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.5 0 2-1 1.4-2.2-.6-1.2.1-2.3 1.4-2.3H17a4 4 0 0 0 4-4C21 6.9 17 3 12 3z"/><path d="M7.5 11h.01M10 7.5h.01M14.5 7.5h.01"/></symbol>
+  <symbol id="i-sliders" viewBox="0 0 24 24"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></symbol>
+  <symbol id="i-help" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7M12 17h.01"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h6"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5h.01"/></symbol>
+  <symbol id="i-warn" viewBox="0 0 24 24"><path d="M12 3l10 18H2z"/><path d="M12 10v4M12 17h0"/></symbol>
+</svg>
+
+<div id="iconBank" hidden><svg class="ic" id="icProto"><use href="#i-tx"/></svg><svg class="ic" data-ic="i-tx"><use href="#i-tx"/></svg><svg class="ic" data-ic="i-clock"><use href="#i-clock"/></svg></div>
+<div class="app">
+  <aside class="side">
+    <div class="brand">
+      <svg class="klogo" width="38" height="38"><use href="#klogo"/></svg>
+      <b>Kallubi <span class="g">Wallet</span></b>
+    </div>
+    <div class="wchip static" id="walletChip" aria-label="Wallet">
+      <div class="av"><svg class="ic"><use href="#i-shield"/></svg></div>
+      <div class="u2"><div class="n" id="chipName">—</div><div class="s" id="chipAddr">—</div></div>
+    </div>
+    <nav class="nav hidden" id="navApp" aria-label="Main">
+      <button type="button" data-view="overview" data-tab="overview" class="active"><svg class="ic"><use href="#i-home"/></svg><span data-i18n="overview">Overview</span></button>
+      <button type="button" data-view="history" data-tab="history"><svg class="ic"><use href="#i-hist"/></svg><span data-i18n="history">History</span></button>
+      <button type="button" data-view="swap" data-tab="swap" id="navSwap"><svg class="ic"><use href="#i-swap"/></svg><span data-i18n="swap">Buy</span></button>
+      <button type="button" data-view="more" data-tab="more"><svg class="ic"><use href="#i-more"/></svg><span data-i18n="more">More</span></button>
+    </nav>
+    <div class="sfoot">
+      <div class="pill" id="netPill">● MAINNET</div>
+      <div class="sideNode"><span class="dot" id="sideNodeDot"></span><span id="sideNode">Node —</span></div>
+      <div class="footrow">
+        <div class="lang" id="langBox">
+          <button type="button" id="btnDE">DE</button>
+          <button type="button" id="btnEN" class="active">EN</button>
+        </div>
+      </div>
+      <div class="foot" data-i18n="footNote">Kallubi · no warranty · use at your own risk · not BSV Association</div>
+    </div>
+  </aside>
+
+  <div class="mainwrap">
+  <header class="appHeader" id="appHeader">
+    <button type="button" class="hdrBack hidden" id="hdrBack" data-i18n-aria="back"><svg class="ic"><use href="#i-back"/></svg></button>
+    <svg class="klogo hdrMark" id="hdrMark" width="34" height="34" aria-hidden="true"><use href="#klogo"/></svg>
+    <div class="hdrWallet"><div class="hdrName" id="hdrName">—</div><div class="hdrMeta"><div class="hdrNet" id="hdrNet">● MAINNET</div><div class="hdrNode" id="hdrNode"><span class="dot" id="hdrNodeDot"></span><span id="hdrNodeText">Node —</span></div></div></div>
+    <button type="button" class="btn small lockBtn" id="btnLogout"><svg class="ic"><use href="#i-lock"/></svg><span data-i18n="lockShort">Lock</span></button>
+  </header>
+  <main class="main">
+    <!-- ============ Start / Onboarding ============ -->
+    <section id="viewLock">
+      <div class="lockTools">
+        <label class="advSwitch" data-i18n-title="advTip"><input type="checkbox" id="advToggleLock" /> <span data-i18n="advanced">Advanced</span></label>
+        <div class="lang"><button type="button" id="btnDE2">DE</button><button type="button" id="btnEN2">EN</button></div>
+      </div>
+      <div class="hero">
+        <svg class="klogo u3" width="76" height="76"><use href="#klogo"/></svg>
+        <h1 data-i18n="welcome">Welcome to Kallubi Wallet</h1>
+        <div class="sub" id="tLockSub" data-i18n="sub">Local encrypted wallets · Mainnet &amp; Testnet</div>
+        <div class="seg">
+          <button type="button" id="btnNetMain" class="active">Mainnet</button>
+          <button type="button" id="btnNetTest">Testnet</button>
+        </div>
+      </div>
+
+      <div class="card unlockCard">
+        <div class="label" id="tWallets" data-i18n="wallets">YOUR WALLETS</div>
+        <div id="walletList"></div>
+        <label id="tPw" data-i18n="pw">Password</label>
+        <div class="pw-wrap">
+          <input type="password" id="pwUnlock" placeholder="••••••••" />
+          <button type="button" class="btn pw-toggle" data-target="pwUnlock">Show</button>
+        </div>
+        <div class="lock-actions">
+          <button type="button" class="btn primary" id="btnUnlock" disabled data-i18n="unlock">Unlock</button>
+          <button type="button" class="btn danger" id="btnDeleteWallet" data-i18n="del">Delete</button>
+        </div>
+        <div class="err" id="lockErr"></div>
+      </div>
+
+      <div class="label u4" id="choiceHead" data-i18n="choiceHead">ADD A WALLET</div>
+      <div class="choices">
+        <button type="button" class="choice main" id="btnNew">
+          <span class="ci"><svg class="ic"><use href="#i-plus"/></svg></span>
+          <span class="ct" data-i18n="choiceNewT">I'm new</span>
+          <span class="cd" data-i18n="choiceNewD">Create a new wallet. You get 12 words – write them down on paper.</span>
+          <span class="cx" data-i18n="choiceNewX">Create wallet →</span>
+        </button>
+        <button type="button" class="choice" id="btnSeed">
+          <span class="ci"><svg class="ic"><use href="#i-seed"/></svg></span>
+          <span class="ct" data-i18n="choiceSeedT">I already have a wallet</span>
+          <span class="cd" data-i18n="choiceSeedD">Restore with your 12 or 24 words. The wallet type is detected automatically.</span>
+          <span class="cx" data-i18n="choiceSeedX">Restore →</span>
+        </button>
+        <button type="button" class="choice" id="btnWif">
+          <span class="ci"><svg class="ic"><use href="#i-key"/></svg></span>
+          <span class="ct" data-i18n="choiceWifT">I have a private key</span>
+          <span class="cd" data-i18n="choiceWifD">Import a single private key (WIF). One key = one address.</span>
+          <span class="cx" data-i18n="choiceWifX">Import key →</span>
+        </button>
+      </div>
+      <div class="row secondary-row" id="startLinks">
+        <svg class="ic u5"><use href="#i-file"/></svg>
+        <button type="button" class="btn link" id="btnStartImport" data-i18n="startImport">Import encrypted backup file</button>
+      </div>
+
+      <!-- Formular: Neue Wallet -->
+      <div class="card formCard hidden" id="formNew">
+        <div class="formHead">
+          <button type="button" class="btn small ghost backBtn"><svg class="ic"><use href="#i-back"/></svg><span data-i18n="back">Back</span></button>
+          <h2 data-i18n="newTitle">Create a new wallet</h2>
+        </div>
+        <label id="tName" data-i18n="name">Name</label><input id="newName" data-i18n-ph="namePh" />
+        <div class="two">
+          <div><label id="tPwNew" data-i18n="pwNew">Password (min. 8)</label>
+          <div class="pw-wrap"><input type="password" id="newPw" /><button type="button" class="btn pw-toggle" data-target="newPw">Show</button></div><div class="pwMeter" id="newPwMeter" aria-live="polite"></div></div>
+          <div><label id="tPwNew2" data-i18n="pw2">Confirm password</label>
+          <div class="pw-wrap"><input type="password" id="newPw2" /><button type="button" class="btn pw-toggle" data-target="newPw2">Show</button></div></div>
+        </div>
+        <div class="adv">
+          <label id="tBip" data-i18n="bip">Extra word (passphrase, 13th/25th word) – optional</label>
+          <div class="pw-wrap"><div class="pw-wrap"><input type="password" id="newBip" autocomplete="off" /> <button type="button" class="btn small pasteAbs" id="btnPaste_newBip" data-i18n="paste">Paste</button></div><button type="button" class="btn pw-toggle" data-target="newBip">Show</button></div>
+          <label for="newBip2" data-i18n="bip2">Repeat extra word</label>
+          <div class="pw-wrap"><input type="password" id="newBip2" autocomplete="off" /><button type="button" class="btn pw-toggle" data-target="newBip2">Show</button></div>
+          <div class="warn small" id="bipWarn"><svg class="ic"><use href="#i-warn"/></svg><span data-i18n="bipWarn">Without exactly this word your money cannot be found. A typo creates a different, empty wallet. Write it down next to the seed.</span></div>
+          <div class="two">
+            <div><label id="tNewDeriv" data-i18n="deriv">Derivation</label>
+            <select id="newMode">
+              <option value="bip44" selected>BIP44 (Standard) · m/44'/0'/0'/0/i</option>
+              <option value="kallubi">Kallubi (original)</option>
+            </select></div>
+            <div><label id="tNewPath" data-i18n="path">Path</label>
+            <select id="newPathPreset">
+              <option value="m/44'/0'/0'/0/0" data-preset="centi">Centi (BSV) · m/44'/0'/0'/0/0</option>
+              <option value="m/0'/0/0" data-preset="rock">RockWallet · m/0'/0/0</option>
+              <option value="m/44'/0/0/0" data-preset="centbee">Centbee · m/44'/0/0/0</option>
+              <option value="m/44'/236'/0'/0/0" data-preset="ellipal">Ellipal · m/44'/236'/0'/0/0</option>
+              <option value="m/44'/0'/0'/0/0" data-preset="centi">ElectrumSV · m/44'/0'/0'/0/0</option>
+              <option value="m/44'/236'/0'/0/0" data-preset="electrum236">ElectrumSV coin 236 · m/44'/236'/0'/0/0</option>
+              <option value="m/44'/0'/0'/0/0" data-preset="centi">MoneyButton · m/44'/0'/0'/0/0</option>
+              <option value="m/44'/236'/0'/0/0" data-preset="exodus">Exodus · m/44'/236'/0'/0/0</option>
+              <option value="m/0'" data-preset="handcash">HandCash 1.x · m/0'</option>
+              <option value="m/44'/145'/0'/0/0" data-preset="simply">simply.cash · m/44'/145'/0'/0/0</option>
+              <option value="m/44'/236'/0'/0/0" data-preset="relayx">RelayX · m/44'/236'/0'/0/0</option>
+              <option value="custom" data-i18n="pathCustom">Custom…</option>
+            </select></div>
+          </div>
+          <input id="newPathCustom" class="hidden" placeholder="m/44'/0'/0'/0/0" />
+        </div>
+        <label id="tSeedLen" data-i18n="seedLen">Seed length</label>
+        <select id="newSeedLen">
+          <option value="12" data-i18n="words12">12 words</option>
+          <option value="24" data-i18n="words24">24 words</option>
+        </select>
+        <button type="button" class="btn primary" id="btnGenSeed" data-i18n="gen">Generate seed</button>
+        <div id="seedShowStep">
+          <div class="warn seedWarn" id="seedWarn"><svg class="ic"><use href="#i-warn"/></svg><div><b data-i18n="seedWarnT">Write these words down on paper – now.</b><br><span data-i18n="seedWarnD">Whoever has these words has your money. Never photograph, share or store them online. If you lose them, the funds are gone. Next you will be asked for some of the words.</span></div></div>
+          <div id="seedPreview" class="muted secretBox noselect" role="status" aria-live="off" aria-label="Seed words" data-i18n-aria="seedBoxAria"></div>
+          <div class="muted small" id="seedPreviewTimer" aria-live="polite"></div>
+          <div class="muted small" id="seedNoCopy" data-i18n="seedNoCopy">Copying is switched off on purpose. Write the words on paper.</div>
+          <label class="row seed-confirm"><input type="checkbox" id="seedConfirm" /> <span id="tSeedOk" data-i18n="seedOk">I saved the seed offline</span></label>
+          <button type="button" class="btn primary" id="btnSaveNew" data-i18n="seedNext">Continue to word check</button>
+        </div>
+        <div id="seedQuiz" class="hidden">
+          <div class="label" data-i18n="quizTitle">WORD CHECK</div>
+          <p class="muted" data-i18n="quizHint">Enter the requested words from your paper note. The words are hidden now.</p>
+          <div class="quizGrid" id="quizRows"></div>
+          <div class="row u6">
+            <button type="button" class="btn primary" id="btnQuizOk" data-i18n="quizOk">Check &amp; save wallet</button>
+            <button type="button" class="btn" id="btnQuizBack"><svg class="ic"><use href="#i-back"/></svg><span data-i18n="quizBack">Back to the words</span></button>
+          </div>
+        </div>
+        <div class="err" id="newErr"></div>
+      </div>
+
+      <!-- Formular: Aus Seed (r5: Seed-Prüfung K3 + HD-Scan aller Pfade K2) -->
+      <div class="card formCard hidden" id="formSeed">
+        <div class="formHead">
+          <button type="button" class="btn small ghost backBtn"><svg class="ic"><use href="#i-back"/></svg><span data-i18n="back">Back</span></button>
+          <h2 id="tFromSeed" data-i18n="fromSeed">Restore wallet</h2>
+        </div>
+        <p class="muted rsIntro" data-i18n="rsIntro">Three steps: enter your words · we search your wallet automatically · set a password and restore.</p>
+        <label for="restoreMnemonic" id="tMnemonic" data-i18n="words">Your recovery words (12–24)</label>
+        <textarea id="restoreMnemonic" class="seedInput" spellcheck="false" autocomplete="off" autocapitalize="off" data-i18n-ph="wordsPh" placeholder="word1 word2 ..."></textarea>
+        <div id="seedStatus" class="seedStatus" role="status" aria-live="polite"></div>
+        <details class="xword" id="rsExtraBox">
+          <summary data-i18n="rsExtraT">Extra word (passphrase, 13th/25th word) / PIN – only if you used one</summary>
+          <div class="hint" data-i18n="rsExtraHint">Some wallets add an extra word (Centbee: your 4-digit PIN). A wrong extra word opens a different, empty wallet – exactly as typed, case-sensitive.</div>
+          <div class="pw-wrap"><input type="password" id="restoreBip" autocomplete="off" spellcheck="false" /><button type="button" class="btn pw-toggle" data-target="restoreBip">Show</button></div>
+        </details>
+
+        <div class="rsStep" id="rsStep1">
+          <div class="rsHead"><span class="num">1</span><b data-i18n="rsStep1">Search wallet</b></div>
+          <div class="muted rsDesc" data-i18n="rsStep1D">We check all known wallet types (BIP44, ElectrumSV, Centbee, RockWallet, HandCash 1, Yours, Twetch, simply.cash, Kallubi …) 200 addresses deep. Read-only – nothing is sent.</div>
+          <div class="row">
+            <button type="button" class="btn primary" id="btnScanAll" disabled data-i18n="rsScanBtn">Search wallet</button>
+            <button type="button" class="btn hidden" id="btnScanStop" data-i18n="rsStop">Cancel search</button>
+          </div>
+          <div id="rsProgress" class="rsProgress hidden">
+            <div class="bar"><i id="rsBar"></i></div>
+            <div class="muted" id="rsProgTxt"></div>
+          </div>
+          <div id="rsResults"></div>
+          <div id="rsDeep" class="rsDeep hidden">
+            <b data-i18n="rsDeepT">Missing funds? Run deep scan</b>
+            <div class="muted" data-i18n="rsDeepD">Searches much further (500 or 1000 addresses per chain). Useful if you used a wallet very often. Takes longer.</div>
+            <div class="row">
+              <select id="rsDeepDepth" class="rsDepth">
+                <option value="500" data-i18n="rsDepth500">500 addresses</option>
+                <option value="1000" data-i18n="rsDepth1000">1000 addresses</option>
+                <option value="centbee" data-i18n="rsDepthCentbee">Centbee only: 3500 addresses</option>
+              </select>
+              <button type="button" class="btn" id="btnDeepScan" data-i18n="rsDeepBtn">Start deep scan</button>
+            </div>
+          </div>
+          <label class="ck rsEmpty hidden" id="rsEmptyBox"><input type="checkbox" id="rsEmptyOk" /><span data-i18n="rsEmptyOk">I know this wallet is empty – restore anyway</span></label>
+        </div>
+
+        <div class="rsStep" id="rsStep2">
+          <div class="rsHead"><span class="num">2</span><b data-i18n="rsStep2">Name, password, restore</b></div>
+          <label for="restoreName" id="tName2" data-i18n="name">Name</label><input id="restoreName" maxlength="60" data-i18n-ph="namePh" />
+          <div class="two">
+            <div><label for="restorePw" id="tPwRest" data-i18n="pwNew">Password (min. 8)</label>
+            <div class="pw-wrap"><input type="password" id="restorePw" /><button type="button" class="btn pw-toggle" data-target="restorePw">Show</button></div><div class="pwMeter" id="restorePwMeter" aria-live="polite"></div></div>
+            <div><label for="restorePw2" id="tPwRest2" data-i18n="pw2">Confirm password</label>
+            <div class="pw-wrap"><input type="password" id="restorePw2" /><button type="button" class="btn pw-toggle" data-target="restorePw2">Show</button></div></div>
+          </div>
+          <div class="adv">
+            <label for="restoreTemplate" data-i18n="rsManual">Choose path yourself (experts)</label>
+            <select id="restoreTemplate"><option value="" data-i18n="rsManualAuto">Use search result</option></select>
+            <input id="restorePathCustom" class="hidden" placeholder="m/44'/0'/0'/0/0" spellcheck="false" />
+          </div>
+          <button type="button" class="btn primary" id="btnRestore" disabled data-i18n="restore">Restore</button>
+          <div class="muted rsWhy" id="rsWhy"></div>
+        </div>
+        <div class="err" id="seedErr"></div>
+      </div>
+
+      <!-- Formular: Privater Schlüssel -->
+      <div class="card formCard hidden" id="formWif">
+        <div class="formHead">
+          <button type="button" class="btn small ghost backBtn"><svg class="ic"><use href="#i-back"/></svg><span data-i18n="back">Back</span></button>
+          <h2 data-i18n="wifTitle">Import private key</h2>
+        </div>
+        <p class="muted" data-i18n="wifSub">One key = one address. No seed, no path scan.</p>
+        <label data-i18n="name">Name</label>
+        <input id="wifName" data-i18n-ph="namePh" />
+        <label><span class="simple" data-i18n="wifKeySimple">Private key (WIF)</span><span class="adv" data-i18n="wifKeyAdv">WIF or 64-character hex key</span></label>
+        <div class="pw-wrap"><input type="password" id="wifKey" autocomplete="off" /><button type="button" class="btn pw-toggle" data-target="wifKey">Show</button></div>
+        <div class="hint adv" data-i18n="wifHexHint">Hex: 64 characters (0-9, a-f) = raw 32-byte private key. Compressed public key is used.</div>
+        <div class="two">
+          <div><label data-i18n="pwNew">Password (min. 8)</label>
+          <div class="pw-wrap"><input type="password" id="wifPw" /><button type="button" class="btn pw-toggle" data-target="wifPw">Show</button></div><div class="pwMeter" id="wifPwMeter" aria-live="polite"></div></div>
+          <div><label data-i18n="pw2">Confirm password</label>
+          <div class="pw-wrap"><input type="password" id="wifPw2" /><button type="button" class="btn pw-toggle" data-target="wifPw2">Show</button></div></div>
+        </div>
+        <button type="button" class="btn primary" id="btnDoWif" data-i18n="wifBtn">Import key</button>
+        <div class="err" id="wifErr"></div>
+      </div>
+
+      <!-- Formular: Verschlüsselte Sicherung importieren (nutzt vorhandenes wallets:importEncrypted) -->
+      <div class="card formCard hidden" id="formImport">
+        <div class="formHead">
+          <button type="button" class="btn small ghost backBtn"><svg class="ic"><use href="#i-back"/></svg><span data-i18n="back">Back</span></button>
+          <h2 data-i18n="startImportTitle">Import encrypted backup</h2>
+        </div>
+        <p class="muted" data-i18n="startImportHint">Choose a backup file (.json) exported from Kallubi Wallet. A file dialog opens after you click “Choose file &amp; import”. You need the password of that wallet.</p>
+        <label data-i18n="importName">Wallet name</label>
+        <input id="startImportName" data-i18n-ph="importNamePh" />
+        <label data-i18n="importPw">Wallet password</label>
+        <div class="pw-wrap"><input type="password" id="startImportPw" /><button type="button" class="btn pw-toggle" data-target="startImportPw">Show</button></div>
+        <button type="button" class="btn primary" id="btnStartImportDo" data-i18n="startImportBtn">Choose file &amp; import</button>
+        <div class="err" id="startImportErr"></div>
+        <div class="ok" id="startImportOk"></div>
+      </div>
+      <button type="button" class="btn ghost hidden" id="btnBackList" data-i18n="back">Back</button>
+    </section>
+
+    <!-- ============ App ============ -->
+    <section id="viewApp" class="hidden">
+      <div class="warn hidden" id="netBanner" role="status" aria-live="polite" data-i18n="netBanner">No connection to the data service – balance and history may be out of date. Nothing is sent while there is no connection.</div>
+      <!-- Übersicht -->
+      <div id="pageOverview">
+        <div class="top">
+          <div><h1 id="tOverview" data-i18n="overview">Overview</h1>
+          <div class="sub" id="tOverviewSub" data-i18n="overviewSub">Balance · recent activity · address</div></div>
+          <div class="act">
+            <button type="button" class="btn small" id="btnHideBal"><svg class="ic"><use href="#i-eye"/></svg><span id="hideBalLbl">Hide</span></button>
+            <button type="button" class="btn small" id="btnRefresh"><svg class="ic"><use href="#i-refresh"/></svg><span data-i18n="refresh">Refresh</span></button>
+          </div>
+        </div>
+        <div class="warn" id="tMainWarn"><svg class="ic"><use href="#i-warn"/></svg><span data-i18n="warn">MAINNET – real funds. Small amounts only.</span></div>
+        <div class="grid2">
+          <div class="stack">
+            <div class="card balcard">
+              <div class="label gold" id="tSpendable" data-i18n="spendable">SPENDABLE BALANCE</div>
+              <div class="balance" id="balSats">—</div>
+              <div class="fiat" id="balFiat"></div>
+              <div class="muted small" id="balStamp" aria-live="polite"></div>
+              <div class="lockedRow hidden" id="ovLockedRow"><svg class="ic"><use href="#i-lock"/></svg><span data-i18n="lockedLbl">Time-locked</span> <b class="mono" id="ovLocked">—</b><span class="muted" id="ovLockedNote"></span></div>
+              <div class="balActions">
+                <button type="button" class="btn primary big" id="ovSend"><svg class="ic"><use href="#i-send"/></svg><span data-i18n="send">Send</span></button>
+                <button type="button" class="btn big" id="ovRecv"><svg class="ic"><use href="#i-recv"/></svg><span data-i18n="receive">Receive</span></button>
+                <select id="deepScan" class="adv u7">
+                  <option value="" selected data-i18n="deepScan">Deep scan…</option>
+                  <option value="100" data-i18n="addr100">100 addresses</option>
+                  <option value="500" data-i18n="addr500">500 addresses</option>
+                  <option value="1000" data-i18n="addr1000">1000 addresses</option>
+                </select>
+              </div>
+              <div id="lastVia" class="selectable adv u6"></div>
+            </div>
+            <div class="card">
+              <div class="row u8">
+                <div class="label u9" data-i18n="recentTx">RECENT TRANSACTIONS</div>
+                <button type="button" class="btn link" id="ovAllTx" data-i18n="allTx">Show all →</button>
+              </div>
+              <div id="ovTxList"><div class="muted">—</div></div>
+            </div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <div class="label" id="tPrice" data-i18n="price">BSV PRICE</div>
+              <div class="kv"><b id="priceBox">—</b><span class="muted" data-i18n="perBsv">per BSV</span></div>
+            </div>
+            <div class="card">
+              <div class="label" data-i18n="addrLabel">YOUR RECEIVE ADDRESS</div>
+              <div id="addrPath"></div>
+              <div id="addrBox" class="addr-line selectable"></div>
+              <div class="row">
+                <button type="button" class="btn small" id="btnCopyAddrOverview"><svg class="ic"><use href="#i-copy"/></svg><span data-i18n="copy">Copy</span></button>
+                <button type="button" class="btn small" id="btnExportQr"><svg class="ic"><use href="#i-qr"/></svg><span data-i18n="exportQr">Save QR (PNG)</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Empfangen -->
+      <div id="pageReceive" class="hidden">
+        <div class="top"><div><h1 id="tReceive" data-i18n="receive">Receive</h1>
+          <div class="sub" data-i18n="recvSub">Share this address or let someone scan the QR code.</div></div></div>
+        <div class="card recvCard">
+          <div id="qr"></div>
+          <div class="u10">
+            <div class="label gold" data-i18n="addrLabel">YOUR RECEIVE ADDRESS</div>
+            <div id="recvAddr" class="selectable"></div>
+            <div id="addrPathReceive"></div>
+            <div class="row u11">
+              <button type="button" class="btn primary" id="btnCopyAddr"><svg class="ic"><use href="#i-copy"/></svg><span data-i18n="copyAddr">Copy address</span></button>
+              <button type="button" class="btn" id="btnExportQr2"><svg class="ic"><use href="#i-qr"/></svg><span data-i18n="exportQr">Save QR (PNG)</span></button>
+            </div>
+            <div class="warn u12" id="recvNetHint"><svg class="ic"><use href="#i-warn"/></svg><span data-i18n="recvHint">Only send BSV to this address – no BTC or BCH.</span></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Senden -->
+      <div id="pageSend" class="hidden">
+        <div class="top"><div><h1 id="tSend" data-i18n="send">Send</h1>
+          <div class="sub" id="tSendHint" data-i18n="sendHint">Three short steps · you confirm everything at the end</div></div></div>
+        <div class="grid2">
+          <div class="card">
+            <div class="step" id="step1">
+              <div class="num">1</div>
+              <div class="stepBody">
+                <div class="stepTitle" data-i18n="step1">Who gets the money?</div>
+                <div class="inWrap">
+                  <input id="sendAddr" autocomplete="off" spellcheck="false" data-i18n-ph="addrPh" />
+                  <div class="inBtns"><button type="button" class="btn small" id="btnPickQr" data-i18n-title="qrLabel"><svg class="ic"><use href="#i-qr"/></svg><span data-i18n="pickQr">QR image</span></button><button type="button" class="btn small" id="btnPickContact" data-i18n-title="contacts"><svg class="ic"><use href="#i-book"/></svg><span data-i18n="pickContact">Contacts</span></button></div>
+                </div>
+                <div class="err fieldHint" id="addrHint" role="status"></div>
+                <div class="contactPick hidden" id="contactPick"></div>
+                <div class="muted contactHit hidden" id="contactHit"></div>
+                <span class="muted hidden" id="qrFileName">No file chosen</span>
+                <input type="file" id="qrFile" accept="image/*" class="hidden" />
+                <div class="row recentRow u13"><span class="muted u14" id="tRecent" data-i18n="recent">Recent:</span><span id="recentBox" class="muted">—</span></div>
+              </div>
+            </div>
+            <div class="step" id="step2">
+              <div class="num">2</div>
+              <div class="stepBody">
+                <div class="stepTitle" data-i18n="step2">How much?</div>
+                <div class="amtRow">
+                  <input id="sendAmt" type="text" inputmode="decimal" autocomplete="off" spellcheck="false" placeholder="0" />
+                  <button type="button" class="btn small" id="btnMax" data-i18n="maxBtn" data-i18n-title="maxTip">Max</button>
+                  <div class="useg" id="unitSeg">
+                    <button type="button" data-unit="sats">sats</button>
+                    <button type="button" data-unit="bsv" class="active">BSV</button>
+                    <button type="button" data-unit="usd">≈ USD</button>
+                    <button type="button" data-unit="eur">≈ EUR</button>
+                  </div>
+                </div>
+                <div class="err fieldHint" id="amtHint" role="status"></div>
+                <div class="muted small" id="amtConv"></div>
+                <div class="adv u15">
+                  <div class="label" id="tRecipients" data-i18n="moreRecipients">MORE RECIPIENTS</div>
+                  <div id="recvList"></div>
+                  <button type="button" class="btn small" id="btnAddRecv"><svg class="ic"><use href="#i-plus"/></svg><span data-i18n="addRecv">Recipient</span></button>
+                </div>
+              </div>
+            </div>
+            <div class="step" id="step3">
+              <div class="num">3</div>
+              <div class="stepBody">
+                <div class="stepTitle" data-i18n="step3">How fast?</div>
+                <div class="feeSeg">
+                  <button type="button" class="btn fee" data-fee="low"><span data-i18n="feeLow">Economy</span><small>100 sat/kB</small></button>
+                  <button type="button" class="btn fee active" data-fee="auto"><span data-i18n="feeNormal">Normal</span><small data-i18n="feeAutoSub">Recommended · 110 sat/kB</small></button>
+                  <button type="button" class="btn fee" data-fee="high"><span data-i18n="feeHigh">Fast</span><small>500 sat/kB</small></button>
+                  <button type="button" class="btn fee" data-fee="custom"><span data-i18n="feeCustom">Custom</span><small>sat/kB</small></button>
+                </div>
+                <input type="number" id="sendFee" class="hidden" value="110" min="100" max="5000" step="1" />
+                <div id="feeHint"></div>
+              </div>
+            </div>
+          </div>
+          <div class="card sumCard">
+            <div class="label" data-i18n="summary">SUMMARY</div>
+            <div class="muted" data-i18n="youSend">You send</div>
+            <div class="sumBig" id="sumAmt">—</div>
+            <div class="sumrow"><span data-i18n="sumTo">To</span><b id="sumTo">—</b></div>
+            <div class="sumrow"><span data-i18n="sumFee">Network fee</span><b id="sumFee">—</b></div>
+            <div class="sumrow total"><span data-i18n="sumTotal">Total</span><b id="sumTotal">—</b></div>
+            <div class="sumrow"><span data-i18n="sumAfter">Balance afterwards</span><b id="sumAfter">—</b></div>
+            <div class="muted u16" id="sumNote" data-i18n="sumNote">Fee is an estimate – the exact fee is shown in the confirmation dialog.</div>
+            <button type="button" class="btn primary big" id="btnSend" data-i18n="sendNext">Review &amp; confirm</button>
+            <div class="err" id="sendErr"></div>
+            <div class="ok" id="sendOk"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Verlauf -->
+      <!-- r3: Adressbuch (nur localStorage, je Netz getrennt, NICHT in Wallet-Dateien) -->
+      <div id="pageContacts" class="hidden">
+        <div class="top"><div><h1 data-i18n="contacts">Address book</h1>
+          <div class="sub" id="contactsSub" data-i18n="contactsSub">Saved on this computer only · separate for Mainnet and Testnet</div></div></div>
+        <div class="grid2">
+          <div class="card">
+            <div class="label" id="ctFormTitle" data-i18n="ctNew">NEW CONTACT</div>
+            <label data-i18n="ctName">Name</label><input id="ctName" maxlength="40" data-i18n-ph="ctNamePh" />
+            <label data-i18n="ctAddr">Address</label><input class="u17" id="ctAddr" maxlength="42" autocomplete="off" spellcheck="false" />
+            <label data-i18n="ctNote">Note (optional)</label><input id="ctNote" maxlength="80" />
+            <div class="row u18">
+              <button type="button" class="btn primary" id="btnCtSave" data-i18n="ctSave">Save contact</button>
+              <button type="button" class="btn hidden" id="btnCtCancel" data-i18n="ctCancel">Cancel edit</button>
+            </div>
+            <div class="err" id="ctErr"></div><div class="ok" id="ctOk"></div>
+          </div>
+          <div class="card">
+            <div class="label" data-i18n="ctList">CONTACTS</div>
+            <div id="ctList"></div>
+          </div>
+        </div>
+      </div>
+
+      <div id="pageHistory" class="hidden">
+        <div class="top"><div><h1 id="tHistory" data-i18n="history">History</h1>
+          <div class="sub" data-i18n="histSub">Last 20 transactions of this wallet · click opens the explorer</div></div>
+          <div class="act"><button type="button" class="btn small" id="btnHistRefresh"><svg class="ic"><use href="#i-refresh"/></svg><span data-i18n="refresh">Refresh</span></button></div></div>
+        <div class="card" id="histBox"><div class="muted">—</div></div>
+      </div>
+
+      <!-- r4/r9: Kaufen (BSV kaufen über den Kallubi-Swap-Proxy; Verkauf in diesem Build aus) -->
+      <div id="pageSwap" class="hidden">
+        <div class="top"><div><h1 id="swTitle">Buy BSV</h1>
+          <div class="sub" id="swSubT">Buy BSV · via ChangeNOW (third party)</div></div>
+          <div class="act"><span class="swDemo hidden" id="swDemo" data-i18n="swDemo">DEMO – no real swaps</span></div></div>
+        <div class="warn hidden" id="swTestnet"><svg class="ic"><use href="#i-warn"/></svg><span data-i18n="swOnlyMain">Buying is only available on Mainnet. Switch to Mainnet to use it.</span></div>
+        <div class="warn" id="swThird"><svg class="ic"><use href="#i-warn"/></svg><span><b id="swThirdT">Third party: ChangeNOW</b> · <span id="swThirdN"></span></span></div>
+        <div class="warn hidden" id="swNotConf"><svg class="ic"><use href="#i-warn"/></svg><span id="swNotConfTxt" data-i18n="swNotConf">Swap is not set up yet on the server.</span></div>
+        <div id="swMain">
+        <div class="grid2">
+          <div class="card">
+            <div class="useg swDir hidden" id="swDirSeg">
+              <button type="button" data-dir="out" data-i18n="swDirOut">BSV → other coin</button>
+              <button type="button" data-dir="in" class="active" data-i18n="swDirIn">Other coin → BSV</button>
+            </div>
+            <label data-i18n="swCoin">Other coin</label>
+            <input id="swCoinSearch" type="search" autocomplete="off" spellcheck="false" class="u12" data-i18n-ph="swSearch" placeholder="Search (e.g. USDC, Tron, Solana)" />
+            <select id="swCoin"></select>
+            <div class="muted hidden" id="swCoinNoHit" data-i18n="swNoHit">No coin found.</div>
+            <div class="muted" id="swCoinNet"></div>
+            <label id="swAmtLbl" data-i18n="swAmtOut">Amount you send (BSV)</label>
+            <div class="amtRow"><input id="swAmt" inputmode="decimal" autocomplete="off" placeholder="0" /><span class="swUnit" id="swAmtUnit">BSV</span></div>
+            <div class="muted u19" id="swAmtConv"></div>
+            <div class="swHashNote" id="swHashNote"><div class="swHashRow"><svg class="swHashIcon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="11" y="10.5" width="2" height="7" rx="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1.25" fill="currentColor"/></svg><span data-i18n="swHashNote">Please note: due to the low network hash rate, the exchange process might take up to 2 days. Around 250 confirmations are necessary for the deposit to be fully completed. Thank you for understanding.</span></div><div class="swHashSrc" data-i18n="swHashSrc">Source: ChangeNOW</div></div>
+            <div id="swOutBox" class="hidden">
+              <label id="swDestLbl" data-i18n="swDest">Your address for the other coin (you receive here)</label>
+              <input id="swDest" autocomplete="off" spellcheck="false" class="mono" />
+              <div class="swLock"><svg class="ic"><use href="#i-lock"/></svg><span data-i18n="swRefundOwn">Refund (if the swap fails): your own BSV address</span> <b class="mono" id="swRefundOwn">—</b></div>
+            </div>
+            <div id="swInBox">
+              <label data-i18n="swPayout">You receive BSV at (your wallet, fixed)</label>
+              <div class="swLock"><svg class="ic"><use href="#i-lock"/></svg><b class="mono" id="swPayoutOwn">—</b></div>
+              <label id="swRefundLbl" data-i18n="swRefund">Your refund address for the other coin (required)</label>
+              <input id="swRefund" autocomplete="off" spellcheck="false" class="mono" />
+              <div class="muted small" id="swRefundHint"></div>
+              <div class="err small hidden" id="swRefundIsBsv" role="status"></div>
+              <div class="warn small hidden" id="swRefundMemo"><svg class="ic"><use href="#i-warn"/></svg><span id="swRefundMemoTxt"></span></div>
+            </div>
+            <label class="ck swAgree"><input type="checkbox" id="swAgree" /><span id="swAgreeTxt">I understand that ChangeNOW is a third-party service and its terms apply (identity checks KYC/AML are possible).</span></label>
+            <div class="row u15">
+              <button type="button" class="btn primary" id="btnSwCreate" disabled data-i18n="swCreate">Create swap</button>
+              <button type="button" class="btn" id="btnSwQuote" data-i18n="swQuoteBtn">Update estimate</button>
+            </div>
+            <div class="err" id="swErr"></div><div class="ok" id="swOk"></div>
+          </div>
+          <div class="stack">
+            <div class="card">
+              <div class="label gold" data-i18n="swEstimate">ESTIMATE</div>
+              <div class="sumrow"><span data-i18n="swYouSend">You send</span><b id="swQSend">—</b></div>
+              <div class="sumrow"><span data-i18n="swYouGet">You get (approx.)</span><b id="swQGet">—</b></div>
+              <div class="sumrow hidden" id="swQValRow"><span data-i18n="swValue">Value (BSV side)</span><b id="swQVal">—</b></div>
+              <div class="sumrow"><span data-i18n="swMin">Minimum</span><b id="swQMin">—</b></div>
+              <div class="sumrow"><span data-i18n="swTime">Expected time</span><b id="swQTime">—</b></div>
+              <div class="muted u20" id="swQWarn"></div>
+              <p class="muted u21" data-i18n="swRateNote">Floating rate: the final amount can differ slightly. Network fees of both coins are already included in the estimate; for BSV → other coin the BSV network fee of your deposit is added.</p>
+            </div>
+            <div class="card">
+              <div class="label" data-i18n="swInfoT">GOOD TO KNOW</div>
+              <ul class="swList">
+                <li id="swInfo1">A third party (ChangeNOW) carries out the exchange – not Kallubi.</li>
+                <li data-i18n="swInfo2">The provider may ask for identity checks (KYC/AML) and can hold or refund a swap.</li>
+                <li data-i18n="swInfo3">Start with a small amount. Swaps cannot be cancelled once the deposit is sent.</li>
+                <li data-i18n="swInfo4">Swap list is saved on this computer only, not in the wallet file.</li>
+              </ul>
+              <div class="row u22">
+                <button type="button" class="btn small" id="btnSwTerms"><svg class="ic"><use href="#i-ext"/></svg><span id="swTermsTxt">ChangeNOW · Provider terms</span></button>
+                <button type="button" class="btn small" id="btnSwAml"><svg class="ic"><use href="#i-ext"/></svg><span data-i18n="swAml">AML/KYC policy</span></button>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card swActive hidden" id="swActive">
+          <div class="row u23">
+            <div class="label gold u9"><span data-i18n="swActiveT">CURRENT SWAP</span> · <span class="mono" id="swAId">—</span></div>
+            <span class="swBadge" id="swAStatus">—</span>
+          </div>
+          <div class="swHashNote hidden" id="swHashNoteActive"><div class="swHashRow"><svg class="swHashIcon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="11" y="10.5" width="2" height="7" rx="1" fill="currentColor"/><circle cx="12" cy="7.5" r="1.25" fill="currentColor"/></svg><span data-i18n="swHashNote">Please note: due to the low network hash rate, the exchange process might take up to 2 days. Around 250 confirmations are necessary for the deposit to be fully completed. Thank you for understanding.</span></div><div class="swHashSrc" data-i18n="swHashSrc">Source: ChangeNOW</div></div>
+          <div class="swSteps" id="swASteps"></div>
+          <div class="swDeposit">
+            <div id="swAQr" class="swQr hidden"></div>
+            <div class="u10">
+              <div class="sumrow"><span data-i18n="swDepAmt">Send exactly</span><b id="swAAmt">—</b></div>
+              <div class="label u24" data-i18n="swDepAddr">TO THIS CHANGENOW DEPOSIT ADDRESS</div>
+              <div class="addr-line selectable mono" id="swAPayin">—</div>
+              <div class="warn hidden" id="swAExtra"><svg class="ic"><use href="#i-warn"/></svg><div><b id="swAExtraT"></b><br><span id="swAExtraB"></span><div class="addr-line selectable mono" id="swAExtraV"></div><button type="button" class="btn" id="btnSwMemoCopy"><svg class="ic"><use href="#i-copy"/></svg><span data-i18n="swMemoCopy">Copy memo</span></button></div></div>
+              <div class="sumrow u22"><span data-i18n="swGetTo">Payout to</span><b class="mono" id="swAPayout">—</b></div>
+              <div class="sumrow"><span data-i18n="swYouGet">You get (approx.)</span><b id="swAGet">—</b></div>
+              <div class="muted u20" id="swAHint"></div>
+              <div class="row u6">
+                <button type="button" class="btn primary hidden" id="btnSwPay"><svg class="ic"><use href="#i-send"/></svg><span data-i18n="swPay">Send BSV deposit now</span></button>
+                <button type="button" class="btn" id="btnSwCopy"><svg class="ic"><use href="#i-copy"/></svg><span data-i18n="swCopyAddr">Copy deposit address</span></button>
+                <button type="button" class="btn" id="btnSwRefresh"><svg class="ic"><use href="#i-refresh"/></svg><span data-i18n="swRefresh">Check status</span></button>
+                <button type="button" class="btn" id="btnSwOpen"><svg class="ic"><use href="#i-ext"/></svg><span id="swOpenTxt">Open at ChangeNOW</span></button>
+                <button type="button" class="btn ghost" id="btnSwClose" data-i18n="swClose">Close</button>
+              </div>
+              <div class="err" id="swAErr"></div>
+            </div>
+          </div>
+        </div>
+        </div>
+        <div class="card" id="swHistCard">
+          <div class="label" data-i18n="swHist">YOUR SWAPS (THIS COMPUTER)</div>
+          <div id="swHist"><div class="muted" data-i18n="swHistEmpty">No swaps yet.</div></div>
+        </div>
+      </div>
+
+      <!-- Timelock -->
+      <div id="pageTimelock" class="hidden">
+        <div class="top"><div><h1 id="tTimelock" data-i18n="timelock">Savings vault</h1>
+          <div class="sub" id="tTlSub" data-i18n="vtSub">Set money aside and lock it against impulse spending. With goal, countdown and cooling-off.</div></div></div>
+        <div class="warn" id="tlHonest"><svg class="ic"><use href="#i-warn"/></svg><div><b data-i18n="vtHonestT">Important: the lock only works inside this app</b><br><span data-i18n="vtHonest">The vault is NOT a lock on the blockchain.</span></div></div>
+        <div class="grid2">
+          <div class="card">
+            <!-- R3 (Punkt 4): gleiche Felder/Schritte/Texte wie Android (Name · Betrag BSV · Sparziel · Gesperrt bis) -->
+            <div class="label" data-i18n="vtNew">New vault</div>
+            <label for="tlName" data-i18n="vtName">Name (e.g. Holiday)</label>
+            <input type="text" id="tlName" maxlength="40" autocomplete="off" spellcheck="false" />
+            <div class="two">
+              <div><label for="tlAmount" data-i18n="vtAmount">Amount to lock (BSV)</label>
+              <input type="text" inputmode="decimal" id="tlAmount" placeholder="0.001" maxlength="22" autocomplete="off" spellcheck="false" /></div>
+              <div><label for="tlGoal" data-i18n="vtGoal">Savings goal (BSV, optional)</label>
+              <input type="text" inputmode="decimal" id="tlGoal" maxlength="22" autocomplete="off" spellcheck="false" /></div>
+            </div>
+            <label data-i18n="vtUntil">Locked until</label>
+            <div class="row" id="tlPresets">
+              <button type="button" class="chip" id="tlPreset-1w" data-preset="1w" data-i18n="vtPreset1w">1 week</button>
+              <button type="button" class="chip active" id="tlPreset-1m" data-preset="1m" data-i18n="vtPreset1m">1 month</button>
+              <button type="button" class="chip" id="tlPreset-3m" data-preset="3m" data-i18n="vtPreset3m">3 months</button>
+              <button type="button" class="chip" id="tlPreset-6m" data-preset="6m" data-i18n="vtPreset6m">6 months</button>
+              <button type="button" class="chip" id="tlPreset-1y" data-preset="1y" data-i18n="vtPreset1y">1 year</button>
+            </div>
+            <div class="two">
+              <div><label for="tlDate" data-i18n="vtDate">Own date (DD.MM.YYYY)</label>
+              <input type="text" id="tlDate" placeholder="31.12.2027" maxlength="10" autocomplete="off" spellcheck="false" /></div>
+              <div><label for="tlTime" data-i18n="vtTime">Time (HH:MM, optional)</label>
+              <input type="text" id="tlTime" placeholder="18:30" maxlength="5" autocomplete="off" spellcheck="false" /></div>
+            </div>
+            <button type="button" class="btn primary" id="btnTlLock"><svg class="ic"><use href="#i-lock"/></svg><span data-i18n="vtCreate">Create vault</span></button>
+            <div class="err" id="tlErr"></div>
+            <div class="muted small" id="tlAvail"></div>
+          </div>
+          <div class="card">
+            <div class="row u8">
+              <div class="label u9" id="tActiveLocks" data-i18n="active">ACTIVE LOCKS</div>
+              <button type="button" class="btn small" id="btnTlRefresh"><svg class="ic"><use href="#i-refresh"/></svg><span data-i18n="refresh">Refresh</span></button>
+            </div>
+            <div id="tlList" class="muted">—</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Backup -->
+      <div id="pageBackup" class="hidden">
+        <div class="top"><div><h1 id="tBackup" data-i18n="backup">Backup</h1>
+          <div class="sub" id="tBackupSub" data-i18n="backupSub">Seed first · then encrypted file</div></div></div>
+        <div class="card">
+          <div class="label gold" id="tSeedSection" data-i18n="seedSection">1 · SEED (RECOVERY WORDS)</div>
+          <label data-i18n="pw">Password</label>
+          <div class="pw-wrap">
+            <input type="password" id="backupPw" />
+            <button type="button" class="btn pw-toggle" data-target="backupPw">Show</button>
+          </div>
+          <div class="row">
+            <button type="button" class="btn primary" id="btnShowSeed"><svg class="ic"><use href="#i-eye"/></svg><span data-i18n="showSeed">Show seed</span></button>
+            <button type="button" class="btn hidden" id="btnHideSeed"><svg class="ic"><use href="#i-eye"/></svg><span data-i18n="hideSeed">Hide seed</span></button>
+          </div>
+          <div id="backupSeed" class="muted secretBox noselect" role="status" aria-live="off" aria-label="Seed words" data-i18n-aria="seedBoxAria"></div>
+          <div class="muted small" data-i18n="seedNoCopy">Copying is switched off on purpose. Write the words on paper.</div>
+          <div class="muted small" id="backupSeedTimer"></div>
+          <div class="err" id="backupErr"></div>
+        </div>
+        <div class="grid2 u25">
+          <div class="card">
+            <div class="label" id="tExportTitle" data-i18n="exportTitle">2 · ENCRYPTED FILE</div>
+            <p class="muted" id="tExportHint" data-i18n="exportHint">Copies the encrypted wallet file to Downloads.</p>
+            <button type="button" class="btn primary" id="btnExportFile" data-i18n="exportBtn">Export encrypted file</button>
+            <div class="ok" id="exportOk"></div>
+            <div class="err" id="exportErr"></div>
+          </div>
+          <div class="card">
+            <div class="label" id="tImportTitle" data-i18n="importTitle">3 · IMPORT FILE</div>
+            <p class="muted" id="tImportHint" data-i18n="importHint">Re-import an exported JSON (wallet password required).</p>
+            <div class="row hidden">
+              <button type="button" class="btn" id="btnPickImport" data-i18n="chooseFile">Choose file</button>
+              <span class="muted" id="importFileName">No file chosen</span>
+            </div>
+            <input type="file" id="importFile" accept=".json,application/json" class="hidden" />
+            <label id="tImportName" data-i18n="importName">Wallet name</label>
+            <input id="importName" data-i18n-ph="importNamePh" />
+            <label id="tImportPw" data-i18n="importPw">Wallet password</label>
+            <div class="pw-wrap">
+              <input type="password" id="importPw" />
+              <button type="button" class="btn pw-toggle" data-target="importPw">Show</button>
+            </div>
+            <button type="button" class="btn primary" id="btnDoImport" data-i18n="startImportBtn">Choose file &amp; import</button>
+            <div class="err" id="importErr"></div>
+            <div class="ok" id="importOk"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- r7: Mehr (gruppierte Liste wie Android) -->
+      <div id="pageMore" class="hidden">
+        <div class="top"><div><h1 id="tMore" data-i18n="more">More</h1></div></div>
+        <div id="moreHub"></div>
+      </div>
+
+      <!-- r7: Hilfe & Support -->
+      <div id="pageSupport" class="hidden">
+        <div class="top"><div><h1 data-i18n="spTitle">Help &amp; support</h1><div class="sub" data-i18n="spSub">Questions, problems, ideas</div></div></div>
+        <div class="card">
+          <div class="spBig">24 h</div>
+          <div class="muted" data-i18n="spReply">Usually answered within 24 h (one-person project)</div>
+          <div class="row u6"><button type="button" class="btn primary" id="btnSupportX"><svg class="ic"><use href="#i-ext"/></svg><span data-i18n="spX">Write on X</span></button></div>
+        </div>
+        <div class="warn"><svg class="ic"><use href="#i-warn"/></svg><span data-i18n="spNote">We never ask for your seed words or your password – not on X, not by email, not in a chat. Anyone who asks is a scammer.</span></div>
+        <div class="card"><div class="label gold" data-i18n="spFaq1T">I lost my password</div><p class="muted" data-i18n="spFaq1">The password cannot be reset. With your seed words you can restore the wallet and choose a new password (“I already have a wallet”).</p></div>
+        <div class="card"><div class="label gold" data-i18n="spFaq2T">My payment does not show up</div><p class="muted" data-i18n="spFaq2">Wait a few minutes and press Refresh. Check the transaction in the explorer before you send again.</p></div>
+        <div class="card"><div class="label gold" data-i18n="spFaq3T">Where is my backup?</div><p class="muted" data-i18n="spFaq3">More → Backup: show your seed words (with password) and save the encrypted wallet file.</p></div>
+      </div>
+
+      <!-- r7: Rechtliches -->
+      <div id="pageLegal" class="hidden">
+        <div class="top"><div><h1 data-i18n="legalOpen">Legal</h1><div class="sub" data-i18n="legalSub">Disclaimer, source code</div></div></div>
+        <div class="card" id="legalCard"></div>
+        <div class="card"><div class="sumrow"><span data-i18n="aboutRepo">Source code (open source, Apache-2.0)</span><b><a href="#" id="legalRepoLink" class="txlink">—</a></b></div></div>
+      </div>
+
+      <!-- Einstellungen -->
+      <div id="pageSettings" class="hidden" data-sec="">
+        <div class="top"><div><h1 id="tSettingsTitle" data-i18n="settings">Settings</h1>
+          <div class="sub" id="tSettingsSub" data-i18n="setSub">Saved on this computer only</div></div></div>
+        <div class="card" data-sec="display">
+          <div class="setRow">
+            <div class="st"><b data-i18n="setLang">Language</b><span data-i18n="setLangD">Language of the app</span></div>
+            <div class="lang"><button type="button" id="btnDE3">Deutsch</button><button type="button" id="btnEN3">English</button></div>
+          </div>
+        </div>
+        <div class="card" data-sec="security">
+          <div class="setRow">
+            <div class="st"><b data-i18n="setAutoLock">Auto-lock</b><span id="tAutoHint" data-i18n="autoHint">minutes (1–60)</span></div>
+            <input type="number" id="autoLockMin" value="5" min="1" max="60" step="1" class="narrowNum" />
+          </div>
+        </div>
+        <div class="card" data-sec="advanced">
+          <div class="setRow">
+            <div class="st"><b data-i18n="advanced">Advanced</b><span data-i18n="setAdvD">Shows expert options: derivation paths, extra word, gap/deep scan, data source, custom fee, status bar.</span></div>
+            <label class="switch"><input type="checkbox" id="advToggle" /><span class="sl"></span></label>
+          </div>
+          <div class="setRow adv">
+            <div class="st"><b data-i18n="setSource">Data source</b><span data-i18n="setSourceD">Where balance and history are loaded from</span></div>
+            <select id="nodeSource">
+              <option value="auto" data-i18n="srcAuto">Auto (own node if synced, else public service)</option>
+              <option value="woc" data-i18n="srcWoc">Public service only</option>
+            </select>
+          </div>
+        </div>
+        <div class="card" data-sec="display">
+          <div class="label" id="tNote" data-i18n="note">WALLET NOTE</div>
+          <div class="row u26">
+            <input class="u9" id="walletNote" data-i18n-ph="notePh" />
+            <button type="button" class="btn primary u27" id="btnSaveNote" data-i18n="saveNote">Save note</button>
+          </div>
+          <div class="ok u22" id="noteOk"></div>
+        </div>
+        <div class="card" data-sec="security">
+          <div class="label" data-i18n="chpwTitle">CHANGE PASSWORD</div>
+          <p class="muted" data-i18n="chpwHint">Changes the password of the open wallet. New passwords need at least 12 characters.</p>
+          <label for="chpwOld" data-i18n="chpwOld">Current password</label>
+          <div class="pw-wrap"><input type="password" id="chpwOld" autocomplete="off" /><button type="button" class="btn pw-toggle" data-target="chpwOld">Show</button></div>
+          <label for="chpwNew" data-i18n="chpwNew">New password (min. 12 characters)</label>
+          <div class="pw-wrap"><input type="password" id="chpwNew" autocomplete="off" /><button type="button" class="btn pw-toggle" data-target="chpwNew">Show</button><div class="pwMeter" id="chpwNewMeter" aria-live="polite"></div></div>
+          <label for="chpwNew2" data-i18n="pw2">Confirm password</label>
+          <div class="pw-wrap"><input type="password" id="chpwNew2" autocomplete="off" /><button type="button" class="btn pw-toggle" data-target="chpwNew2">Show</button></div>
+          <button type="button" class="btn primary" id="btnChPw" data-i18n="chpwBtn">Change password</button>
+          <div class="ok" id="chpwOk" role="status"></div>
+          <div class="err" id="chpwErr" role="alert"></div>
+        </div>
+        <div class="card" id="aboutCard" data-sec="about">
+          <div class="label" data-i18n="aboutTitle">ABOUT</div>
+          <div class="sumrow"><span data-i18n="aboutVersion">Version</span><b id="aboutVersion">—</b></div>
+          <div class="sumrow"><span data-i18n="aboutRepo">Source code (open source, Apache-2.0)</span><b><a href="#" id="aboutRepoLink" class="txlink">—</a></b></div>
+          <div class="sumrow"><span data-i18n="aboutFile">Running file</span><b id="aboutFile">—</b></div>
+          <div class="label u6" data-i18n="aboutSha">SHA-256 of this app file</div>
+          <div class="mono small selectable" id="aboutSha">—</div>
+          <p class="muted small" data-i18n="aboutShaHint">Compare this value with the one on the download page before you trust a file. Anyone can check: sha256sum &lt;file&gt;.</p>
+          <div class="label u6" data-i18n="updTitle">UPDATES</div>
+          <div class="row"><button type="button" class="btn small" id="btnCheckUpd"><svg class="ic"><use href="#i-refresh"/></svg><span data-i18n="updCheck">Check for updates</span></button></div>
+          <div class="muted small updRes" id="updResult" role="status" aria-live="polite"><span id="updMsg"></span> <a href="#" id="updLink" class="txlink hidden" data-i18n="updOpen">Open download page</a></div>
+          <p class="muted small" id="aboutScreen"></p>
+        </div>
+        <div class="card adv" data-sec="advanced">
+          <div class="label" data-i18n="setStatus">CONNECTION STATUS</div>
+          <div class="status u28">
+            <div id="stApi">API: —</div>
+            <div id="stPrice">Price: —</div>
+            <div id="stNode">Node: —</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <!-- Statusleiste (nur „Erweitert“) -->
+  <div class="statusbar" id="statusBar">
+    <span id="sbNet">MAINNET</span>
+    <span><span class="dot u29" id="sbNodeDot"></span><span id="sbNode">Node —</span></span>
+    <span id="sbPeers">Peers —</span>
+    <span id="sbSource">—</span>
+    <span id="sbFee">—</span>
+    <span class="sp" id="sbLock">—</span>
+  </div>
+  </div>
+</div>
+
+<div class="modal-bg hidden" id="delModal">
+  <div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="delTitle" aria-describedby="delText">
+    <h2 id="delTitle" data-i18n="delTitle">Delete wallet?</h2>
+    <p class="muted" id="delText" data-i18n="delText">This cannot be undone. Without your seed (and extra word), funds cannot be recovered.</p>
+    <div class="row u15">
+      <button type="button" class="btn danger" id="delYes" data-i18n="delYes">Delete permanently</button>
+      <button type="button" class="btn" id="delNo" data-i18n="delNo">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div class="modal-bg hidden" id="sendModal">
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="sendModalTitle" aria-describedby="sendChangeHint">
+    <div id="sendBadges" class="sendBadges"></div>
+    <h2 id="sendModalTitle">Confirm send</h2>
+    <div id="sendModalBody"></div>
+    <p class="muted u30" id="sendChangeHint"></p>
+    <label for="sendPw" id="tSendPw" data-i18n="sendPwLabel">Wallet password (required for every payment)</label>
+    <div class="pw-wrap"><input type="password" id="sendPw" autocomplete="off" spellcheck="false" aria-describedby="sendPwErr" /><button type="button" class="btn pw-toggle" data-target="sendPw">Show</button></div>
+    <div class="err" id="sendPwErr" role="alert"></div>
+    <div class="row u15">
+      <button type="button" class="btn primary" id="sendYes">Confirm</button>
+      <button type="button" class="btn" id="sendNo">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- r3: Erfolgsanzeige nach dem Senden -->
+<div class="modal-bg hidden" id="doneModal">
+  <div class="modal doneModal" role="dialog" aria-modal="true" aria-labelledby="doneTitle">
+    <div class="doneCheck"><svg class="ic"><use href="#i-check"/></svg></div>
+    <h2 id="doneTitle" data-i18n="doneTitle">Payment sent</h2>
+    <div class="doneAmt" id="doneAmt">—</div>
+    <div class="doneRows">
+      <div class="sumrow"><span data-i18n="doneTo">To</span><b id="doneTo">—</b></div>
+      <div class="sumrow"><span data-i18n="sumFee">Network fee</span><b id="doneFee">—</b></div>
+      <div class="sumrow"><span data-i18n="doneVia">Sent via</span><b id="doneVia">—</b></div>
+    </div>
+    <div class="label u6">TXID</div>
+    <div class="doneTx"><span id="doneTxid" class="mono selectable"></span><button type="button" class="btn small" id="btnDoneCopy"><svg class="ic"><use href="#i-copy"/></svg><span data-i18n="copy">Copy</span></button></div>
+    <div class="row u15">
+      <button type="button" class="btn primary" id="btnDoneExplorer"><svg class="ic"><use href="#i-ext"/></svg><span data-i18n="doneExplorer">View in Kallubi Explorer</span></button>
+      <button type="button" class="btn" id="btnDoneWoc"><svg class="ic"><use href="#i-ext"/></svg>Explorer</button>
+    </div>
+    <div class="doneSave hidden" id="doneSave">
+      <div class="label u15" data-i18n="doneSaveT">SAVE THIS ADDRESS</div>
+      <div class="row u26"><input class="u9" id="doneSaveName" maxlength="40" data-i18n-ph="ctNamePh" /><button type="button" class="btn u27" id="btnDoneSave" data-i18n="ctSave">Save contact</button></div>
+      <div class="ok" id="doneSaveOk"></div><div class="err" id="doneSaveErr"></div>
+    </div>
+    <p class="muted u31" data-i18n="doneHint">It can take a few minutes until the transaction is confirmed in a block.</p>
+    <div class="row u32"><button type="button" class="btn primary" id="btnDoneClose" data-i18n="doneClose">Done</button></div>
+  </div>
+</div>
+
+<div class="modal-bg hidden" id="discModal">
+  <div class="modal disc-shell" role="alertdialog" aria-modal="true" aria-labelledby="discTitle" aria-describedby="discText">
+   <div class="disc-scroll" id="discScroll">
+    <h2 id="discTitle" data-i18n="discTitle">Disclaimer</h2>
+    <p class="muted u33" id="discText"></p>
+    <p class="muted" id="discAccept" data-i18n="discAccept">I understand and accept</p>
+    <div class="row u15">
+      <button type="button" class="btn primary" id="discOk" data-i18n="discOk">Continue</button>
+    </div>
+    <div class="err" id="discErr"></div>
+   </div>
+    <div class="disc-scroll-hint hidden" id="discScrollHint" aria-hidden="true"><span data-i18n="discScrollHint">Please scroll down</span> <span class="disc-scroll-arrow">&#8595;</span></div>
+  </div>
+</div>
+
+<div class="toast hidden" id="r5Toast" role="status" aria-live="polite"></div>
+<script src="i18n-errors.js"></script>
+<script src="ui-helpers.js"></script>
+<script src="ui-data.js"></script>
+<script src="renderer.js"></script>
+<script src="hd-boot.js"></script>
+<script src="ui-r2.js"></script>
+<script src="ui-r3.js"></script>
+<script src="swap-coins.js"></script>
+<script src="ui-r4.js"></script>
+<script src="ui-r5.js"></script>
+<script src="ui-r5-restore.js"></script>
+<script src="ui-r6.js"></script>
+<script src="ui-r7.js"></script>
+<script src="ui-r8.js"></script>
+<script src="offline-strings.js"></script>
+<script src="ui-offline.js"></script>
+</body>
+</html>

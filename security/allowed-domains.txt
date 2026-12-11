@@ -1,0 +1,24 @@
+# Erlaubte Netzwerk-Domains der Kallubi BSV Wallet (Desktop)
+# Eine Domain pro Zeile. "*.domain" erlaubt alle Subdomains.
+# Geprüft von: node scripts/security-check.js
+# Jede neue Zeile hier ist eine NETZWERK-ÄNDERUNG und muss im Review auffallen.
+
+# WhatsOnChain – Adressdaten, UTXOs, Broadcast-Fallback, Kurs (API)
+api.whatsonchain.com
+# WhatsOnChain – Explorer-Links (nur im System-Browser geöffnet)
+whatsonchain.com
+test.whatsonchain.com
+# Eigene Server des Projekts (Status, Broadcast, Explorer)
+kallubi-bsv-explorer.de
+*.kallubi-bsv-explorer.de
+# Kallubi-Swap-Proxy (Cloudflare Worker, nur Kaufen) – GENAU dieser Host, kein Platzhalter. Der API-Schlüssel liegt nur im Worker.
+swap.kallubi-bsv-explorer.de
+# ChangeNOW – nur Links (AGB, AML/KYC, Swap-Status) im System-Browser. Die App ruft ChangeNOW NIE direkt auf.
+changenow.io
+# Nur in README (Link zum Quellcode, wird von der App nicht aufgerufen)
+github.com
+# X – nur der Support-Link (Profil KallubiBSV) im System-Browser; die App ruft x.com NIE selbst auf
+x.com
+
+# CoinGecko – Fiat-Kurs EUR+USD (öffentlich, ohne Schlüssel, nur Anzeige, nur Mainnet)
+api.coingecko.com

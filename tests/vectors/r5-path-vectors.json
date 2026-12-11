@@ -1,0 +1,1197 @@
+{
+  "note": "Öffentliche Testvektoren (BIP39-Test-Seed). Android muss für jede Zeile dieselbe Adresse liefern.",
+  "seed": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+  "electrumSeed": "cycle rocket west magnet parrot shuffle foot correct salt library feed song",
+  "electrumNote": "Zeilen der Vorlage electrumStd: Electrum-Seed-Rechnung (PBKDF2, Salz „electrum“) mit electrumSeed.",
+  "sets": [
+    {
+      "passphrase": "",
+      "network": "main",
+      "rows": [
+        {
+          "template": "bip44",
+          "path": "m/44'/0'/0'/0/0",
+          "address": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA"
+        },
+        {
+          "template": "bip44",
+          "path": "m/44'/0'/0'/0/1",
+          "address": "1Ak8PffB2meyfYnbXZR9EGfLfFZVpzJvQP"
+        },
+        {
+          "template": "bip44",
+          "path": "m/44'/0'/0'/0/199",
+          "address": "1N6wh13WE4LDpaJXUqeMqDpmvb9xpaWhFb"
+        },
+        {
+          "template": "bip44",
+          "path": "m/44'/0'/0'/1/0",
+          "address": "1J3J6EvPrv8q6AC3VCjWV45Uf3nssNMRtH"
+        },
+        {
+          "template": "bip44",
+          "path": "m/44'/0'/0'/1/1",
+          "address": "13vKxXzHXXd8HquAYdpkJoi9ULVXUgfpS5"
+        },
+        {
+          "template": "bip44",
+          "path": "m/44'/0'/0'/1/199",
+          "address": "1BoiAPo6GyykZZmn63vbxoQi74qRNRdWnc"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/0/0",
+          "address": "1K6LZdwpKT5XkEZo2T2kW197aMXYbYMc4f"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/0/1",
+          "address": "1DhquSu6ky8QQnf88b1d3tRYeUkMLASZg9"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/0/199",
+          "address": "17d3M5ww6knaoYjRLwKiWD9qHP59CaTK4L"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/1/0",
+          "address": "125GFsvYsDtyzGkExfsX8DoHuXu2UsMUEZ"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/1/1",
+          "address": "1HB1TYZAQBu84TUfAVVkqnZDWX1JTizALU"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/1/199",
+          "address": "1D2575zLz6L9YeA8oPxTMLFru4uq8osL6h"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/2/0",
+          "address": "12wS3tzuTkyZsDMAE6XCFGxZke6SaaYAHJ"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/2/1",
+          "address": "1AhG6RCyUgs1qXCziEcmawv85QGA8MS1hG"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/2/199",
+          "address": "1EfjaJ4tRR8ikZfcn1gmD5NwPH4eiUcbU9"
+        },
+        {
+          "template": "yoursOrd",
+          "path": "m/44'/236'/1'/0/0",
+          "address": "18pBoqRpHUYf9udsab5G9LT3vQUPxEyMFf"
+        },
+        {
+          "template": "yoursOrd",
+          "path": "m/44'/236'/1'/0/1",
+          "address": "15QVfsvs8n6eoZgjH4e48A9BxLS7EMeWq6"
+        },
+        {
+          "template": "yoursOrd",
+          "path": "m/44'/236'/1'/0/199",
+          "address": "1Pu71vPGM4K3iF4csBSmSJa6i99PxZjtnf"
+        },
+        {
+          "template": "yoursOrd",
+          "path": "m/44'/236'/1'/1/0",
+          "address": "151FhWAW9jS7t27dAWCXKqKJBvbg2bQtY2"
+        },
+        {
+          "template": "yoursOrd",
+          "path": "m/44'/236'/1'/1/1",
+          "address": "1DYg54xo6EHES9kq7CtfmaiK4AdnohLHSy"
+        },
+        {
+          "template": "yoursOrd",
+          "path": "m/44'/236'/1'/1/199",
+          "address": "1CGWrULX3u19NKQewwqjfqj6776fFfJJKF"
+        },
+        {
+          "template": "yoursId",
+          "path": "m/0'/236'/0'/0/0",
+          "address": "16UeyS7TvuQDwYreJpZqZceEKWbjzt4JW4"
+        },
+        {
+          "template": "yoursId",
+          "path": "m/0'/236'/0'/0/1",
+          "address": "13CYqJnNVtHLXWCbv9NbXvoPQt6dMmR9Vr"
+        },
+        {
+          "template": "yoursId",
+          "path": "m/0'/236'/0'/0/199",
+          "address": "1vR3BZ8MAWtBRwXZXBhBBKxMiXt5iSTgL"
+        },
+        {
+          "template": "bch145",
+          "path": "m/44'/145'/0'/0/0",
+          "address": "1mW6fDEMjKrDHvLvoEsaeLxSCzZBf3Bfg"
+        },
+        {
+          "template": "bch145",
+          "path": "m/44'/145'/0'/0/1",
+          "address": "18Cp2ivkLHyJwHMm9NzDRBh6Gi7m4MC2we"
+        },
+        {
+          "template": "bch145",
+          "path": "m/44'/145'/0'/0/199",
+          "address": "1ADA8HL8BrLjUSUPYXY75tN43CxXWWN7Tb"
+        },
+        {
+          "template": "bch145",
+          "path": "m/44'/145'/0'/1/0",
+          "address": "1Kx5UGy1vYzZLDFnCb3i7Ey22GvvtZAofn"
+        },
+        {
+          "template": "bch145",
+          "path": "m/44'/145'/0'/1/1",
+          "address": "1KppryE5x4uenFWhia92bgRdkeTyS3qQMx"
+        },
+        {
+          "template": "bch145",
+          "path": "m/44'/145'/0'/1/199",
+          "address": "1AFwMQQper9s7pzNLBBqM6xJMCi8xF627R"
+        },
+        {
+          "template": "centbee",
+          "path": "m/44'/0/0/0",
+          "address": "18kkyvNXf7kxBTEx18tpvp1dTfQXxBef5S"
+        },
+        {
+          "template": "centbee",
+          "path": "m/44'/0/0/1",
+          "address": "1D9SF86iaRJzGT9qmKZYUXi2yvdGmKPNbN"
+        },
+        {
+          "template": "centbee",
+          "path": "m/44'/0/0/199",
+          "address": "1GQKibiTKt7YXjafQdFeVEoZGjBaWhama2"
+        },
+        {
+          "template": "centbee",
+          "path": "m/44'/0/1/0",
+          "address": "1GBgeWnJqeAYobmsrfSKCANp9yKUUCRfKH"
+        },
+        {
+          "template": "centbee",
+          "path": "m/44'/0/1/1",
+          "address": "1E5dnMZc9czHfh31M3dsHDcxKfPcWVVEUz"
+        },
+        {
+          "template": "centbee",
+          "path": "m/44'/0/1/199",
+          "address": "1PQRj8YPdnmtdJpZfCna1jmMNMzB5wA1Tf"
+        },
+        {
+          "template": "centbeeAlt",
+          "path": "m/44'/0'/1'/0/0",
+          "address": "15qucUWKf95Fo58FdCBhUTSAtsm22HHE2Q"
+        },
+        {
+          "template": "centbeeAlt",
+          "path": "m/44'/0'/1'/0/1",
+          "address": "1Gb9eQ8tqEd1dHQEU2JB5V6p7C4ivQyBDq"
+        },
+        {
+          "template": "centbeeAlt",
+          "path": "m/44'/0'/1'/0/199",
+          "address": "1JFaVaemxVhsZy9hzJmmrS51HwVtPwDDhs"
+        },
+        {
+          "template": "centbeeAlt",
+          "path": "m/44'/0'/1'/1/0",
+          "address": "1DgjtFUiXvqxGic9A9fiDPrHNyKC4cGtTH"
+        },
+        {
+          "template": "centbeeAlt",
+          "path": "m/44'/0'/1'/1/1",
+          "address": "1EvGSTEPFTx6CBXUum8evW5nXFE5VNSNSf"
+        },
+        {
+          "template": "centbeeAlt",
+          "path": "m/44'/0'/1'/1/199",
+          "address": "1EsocVnnYDx1YD2jFU19HBSBJtEmKhc6x9"
+        },
+        {
+          "template": "rock",
+          "path": "m/0'/0/0",
+          "address": "17871ErDqdevLTLWBH6WzjUc1EKGDQzCMA"
+        },
+        {
+          "template": "rock",
+          "path": "m/0'/0/1",
+          "address": "1B4ynFJzDPqvuttzgF16jccWGxvdJwHSWr"
+        },
+        {
+          "template": "rock",
+          "path": "m/0'/0/199",
+          "address": "16WdL1sCwTZY1XRubd6EEGfyZRzfhQh6YP"
+        },
+        {
+          "template": "rock",
+          "path": "m/0'/1/0",
+          "address": "1MseVFBWLkbPeGMpkAsahBujinBq3QjGo4"
+        },
+        {
+          "template": "rock",
+          "path": "m/0'/1/1",
+          "address": "1AopQaJaiEt9sw2cDyf3CqSHZfiNtrWzxd"
+        },
+        {
+          "template": "rock",
+          "path": "m/0'/1/199",
+          "address": "1FF9emntqYdZLjZAnAdtorG8EvnSuWkkTh"
+        },
+        {
+          "template": "twetch",
+          "path": "m/0/0",
+          "address": "13iX7DteNj1gV7zhe4t6o9FX9CArR5wZxz"
+        },
+        {
+          "template": "twetch",
+          "path": "m/0/1",
+          "address": "1QAUQ4opPaGfnow7qBMVcmMhYg9Ubv33x9"
+        },
+        {
+          "template": "twetch",
+          "path": "m/0/199",
+          "address": "13i5V1xkeBx6XHAbJK6Ve4SCgDF3oke4uB"
+        },
+        {
+          "template": "twetch",
+          "path": "m/1/0",
+          "address": "17aJR6juqmcwnNMYLTE8SMf2ptTySCxHrV"
+        },
+        {
+          "template": "twetch",
+          "path": "m/1/1",
+          "address": "18iqyVc1JbZfDp1YBGvsEQMhqxSxubURXt"
+        },
+        {
+          "template": "twetch",
+          "path": "m/1/199",
+          "address": "125N7m684vd7LUjzCWnWhf2ZVbG9KS9Uwb"
+        },
+        {
+          "template": "electrumStd",
+          "path": "m/0/0",
+          "address": "1NNkttn1YvVGdqBW4PR6zvc3Zx3H5owKRf"
+        },
+        {
+          "template": "electrumStd",
+          "path": "m/0/1",
+          "address": "18KCZB4y7SKPmTGN2rDQuUsNxyVBX7CAbG"
+        },
+        {
+          "template": "electrumStd",
+          "path": "m/0/199",
+          "address": "1G6uBLJPCyMzSuawNZK9Xw358CxSNJYhBd"
+        },
+        {
+          "template": "electrumStd",
+          "path": "m/1/0",
+          "address": "1KSezYMhAJMWqFbVFB2JshYg69UpmEXR4D"
+        },
+        {
+          "template": "electrumStd",
+          "path": "m/1/1",
+          "address": "1GSmpT2UWuELEMEv6GmoAYZwmUY1oFsypn"
+        },
+        {
+          "template": "electrumStd",
+          "path": "m/1/199",
+          "address": "18aLkWK7ofJPeaRp8RYvmuoH1L7i6gZR1u"
+        },
+        {
+          "template": "bsv236a2",
+          "path": "m/44'/236'/2'/0/0",
+          "address": "1H9ojKxRhjkvuLuQe35nmASBTtJ9UwWnLB"
+        },
+        {
+          "template": "bsv236a2",
+          "path": "m/44'/236'/2'/0/1",
+          "address": "1JvAD5PLxRBAGDLYwGpAghxLXX8r6o1BtM"
+        },
+        {
+          "template": "bsv236a2",
+          "path": "m/44'/236'/2'/0/199",
+          "address": "18uXR4PiywwJnvobUSH1dQjtG2miPLMGKe"
+        },
+        {
+          "template": "bsv236a2",
+          "path": "m/44'/236'/2'/1/0",
+          "address": "1DkE9uKQ72eAU7dCfpVZEQVXvThWMabEt9"
+        },
+        {
+          "template": "bsv236a2",
+          "path": "m/44'/236'/2'/1/1",
+          "address": "16m98FHFYMNiWYtV9pYpk4ymsBkJiJua3m"
+        },
+        {
+          "template": "bsv236a2",
+          "path": "m/44'/236'/2'/1/199",
+          "address": "1GFZTyLdFdss9mi1CbCpZp9xCqGgBGSpTu"
+        },
+        {
+          "template": "bip44a2",
+          "path": "m/44'/0'/2'/0/0",
+          "address": "161G6RQkhqks3S6adirpyHFDTHCytqKaLM"
+        },
+        {
+          "template": "bip44a2",
+          "path": "m/44'/0'/2'/0/1",
+          "address": "1JnNGbfsQRcFP5ygMT9LoADqbacNsXU68s"
+        },
+        {
+          "template": "bip44a2",
+          "path": "m/44'/0'/2'/0/199",
+          "address": "14hwUqo8tsjmA9S43xNYEKNGsrX4Rwqj6b"
+        },
+        {
+          "template": "bip44a2",
+          "path": "m/44'/0'/2'/1/0",
+          "address": "12TpsTrf8kiFCry1sEVJR5GJYHjrLdi1vC"
+        },
+        {
+          "template": "bip44a2",
+          "path": "m/44'/0'/2'/1/1",
+          "address": "1577bQFP2m6hqmkhzThr9ypbzDcHsa2mJv"
+        },
+        {
+          "template": "bip44a2",
+          "path": "m/44'/0'/2'/1/199",
+          "address": "1HS4g4HXGcF3uQMeBdpFKdPL77G38aPagB"
+        },
+        {
+          "template": "kallubi",
+          "path": "kallubi",
+          "address": "189MEqJABnQTih5L5vdk2pKGmvALBdvgp6"
+        },
+        {
+          "template": "handcash1",
+          "path": "m/0'",
+          "address": "15E71CDmjirqPGsS9bzuvKXHPCwnwwn93T"
+        },
+        {
+          "template": "legacyAcc0",
+          "path": "m/44'/0'/0'",
+          "address": "1AvDuDEky7rziCvze4KX79c1C3FFH7h4QT"
+        },
+        {
+          "template": "legacyAcc236",
+          "path": "m/44'/236'/0'",
+          "address": "1KvfYvuXonn3y555Jdi5cuRd6GmemQneK3"
+        },
+        {
+          "template": "legacyHard",
+          "path": "m/44'/0'/0'/0'/0'",
+          "address": "1D1K6N2whXuxnhGzs61W4xswPgECL9zBVh"
+        },
+        {
+          "template": "legacy000",
+          "path": "m/0'/0'/0'",
+          "address": "16fWWdLokmpctATuim8q5SvAu1GR9prV5m"
+        }
+      ]
+    },
+    {
+      "passphrase": "1234",
+      "network": "main",
+      "rows": [
+        {
+          "template": "bip44",
+          "path": "m/44'/0'/0'/0/0",
+          "address": "1H9bBmwKuzU7Z3eMP5z6E6Gsveb9K5hP8b"
+        },
+        {
+          "template": "bip44",
+          "path": "m/44'/0'/0'/0/1",
+          "address": "1L6q8zF81zyXF2mv8H2kZd2EsJSx5ZUu4i"
+        },
+        {
+          "template": "bip44",
+          "path": "m/44'/0'/0'/0/199",
+          "address": "1Gzpp1HoKQbEW475dvq6svaeqDbf4F2Z6"
+        },
+        {
+          "template": "bip44",
+          "path": "m/44'/0'/0'/1/0",
+          "address": "1BJ19jjXmoysVTZcQvdybiiUd2jnhueLax"
+        },
+        {
+          "template": "bip44",
+          "path": "m/44'/0'/0'/1/1",
+          "address": "1DVXixrBkkXhoJicjuV9DMLffy9ffoytfs"
+        },
+        {
+          "template": "bip44",
+          "path": "m/44'/0'/0'/1/199",
+          "address": "1NVaz972C5CfGtVqG3JkqC3qYsTRCrWyCQ"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/0/0",
+          "address": "134vAj9gvrocStgnjZHWRdmmN656NXgc3W"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/0/1",
+          "address": "125dE7pDufFGTfwbwZ9KugsVfUooAssc78"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/0/199",
+          "address": "18XveHRN5ynoU92SEX94jirYDYeQnbRGrM"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/1/0",
+          "address": "1LcvREAFUpneutyfkUFud5yYH3w6Tc55Zp"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/1/1",
+          "address": "1L39VXvJGvo8UnwhN2xTdAzXQZeYA8SVet"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/1/199",
+          "address": "1A7ggb4kcRnAUm7cNS8u3TPzSdZZCeNBFq"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/2/0",
+          "address": "16wQ2p3f6jM3gRwnBHTdQSiZvTNxLF7GMp"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/2/1",
+          "address": "1aZqEEDG6dQ7GVwZCwRgJwr7K4hhGFAw1"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/2/199",
+          "address": "1qzBeDFwLJWbDeGfmn7xmcpwLEJjZEP6L"
+        },
+        {
+          "template": "yoursOrd",
+          "path": "m/44'/236'/1'/0/0",
+          "address": "17yhqQq2kjKss3PGCSaJjynT7c1JxtaN7G"
+        },
+        {
+          "template": "yoursOrd",
+          "path": "m/44'/236'/1'/0/1",
+          "address": "1AvzrgTZEueMvHU5RndEm9bAaq5yScA6tn"
+        },
+        {
+          "template": "yoursOrd",
+          "path": "m/44'/236'/1'/0/199",
+          "address": "1KHQhm5JEUJF61RQtFm8Y4Hp1yzdsbNFeJ"
+        },
+        {
+          "template": "yoursOrd",
+          "path": "m/44'/236'/1'/1/0",
+          "address": "1KwTxxJtQ4yJktKLJ4jwHKJLhPLGE6yNPh"
+        },
+        {
+          "template": "yoursOrd",
+          "path": "m/44'/236'/1'/1/1",
+          "address": "19ihrbVdg9monzcDT9spNtREnCTUjN64rt"
+        },
+        {
+          "template": "yoursOrd",
+          "path": "m/44'/236'/1'/1/199",
+          "address": "19X1zyFofvfmPMnqhDC1qGNdSphpZbkCG3"
+        },
+        {
+          "template": "yoursId",
+          "path": "m/0'/236'/0'/0/0",
+          "address": "12AV1bWaauLWCddVEwCvxjwLqjFGmhzuTy"
+        },
+        {
+          "template": "yoursId",
+          "path": "m/0'/236'/0'/0/1",
+          "address": "1Chc86Rdv8nS7GKQHNPrnC8SuQz15Ap3Re"
+        },
+        {
+          "template": "yoursId",
+          "path": "m/0'/236'/0'/0/199",
+          "address": "1Nz4MccnVfjqYVjYNp3PZCDbdruvrVRuTW"
+        },
+        {
+          "template": "bch145",
+          "path": "m/44'/145'/0'/0/0",
+          "address": "17c1MqXZpPDXz9seHvThRESTPzEtX1CUGD"
+        },
+        {
+          "template": "bch145",
+          "path": "m/44'/145'/0'/0/1",
+          "address": "1NbAXMYUUCUSMjLvZQ3JzME2PnfgDRTYba"
+        },
+        {
+          "template": "bch145",
+          "path": "m/44'/145'/0'/0/199",
+          "address": "1NJKvSnN2eMns9AeodAQKZHqM5JrRUuMAG"
+        },
+        {
+          "template": "bch145",
+          "path": "m/44'/145'/0'/1/0",
+          "address": "1Be2KK4HUZFbUUCvEnUjTAZfu1EppxhpGn"
+        },
+        {
+          "template": "bch145",
+          "path": "m/44'/145'/0'/1/1",
+          "address": "195NYU5k23kc31c61EH5KHuncCJMr95zp"
+        },
+        {
+          "template": "bch145",
+          "path": "m/44'/145'/0'/1/199",
+          "address": "18pCqwvpu5QmxJaCYBMDKpCpdQ6ic97vqa"
+        },
+        {
+          "template": "centbee",
+          "path": "m/44'/0/0/0",
+          "address": "19PHfpvLygvfCtQrLv4xvVq7Z6eTAXa2R"
+        },
+        {
+          "template": "centbee",
+          "path": "m/44'/0/0/1",
+          "address": "1N1aBWaJbag4cCywimiiD9Wgvaq7ZpvUNh"
+        },
+        {
+          "template": "centbee",
+          "path": "m/44'/0/0/199",
+          "address": "1G7pVhVcm87D72YuA96sR3f71TTrtGypr1"
+        },
+        {
+          "template": "centbee",
+          "path": "m/44'/0/1/0",
+          "address": "1Msy9u2KowFoTvAtGvXx6fXAuDo47HnsE2"
+        },
+        {
+          "template": "centbee",
+          "path": "m/44'/0/1/1",
+          "address": "19hpsBW1Tx1JDp9wBMq7DPw1dw7FNi5S4A"
+        },
+        {
+          "template": "centbee",
+          "path": "m/44'/0/1/199",
+          "address": "1CJ5F6Kyo286RC9PY11u7LufiUSFJnUeoq"
+        },
+        {
+          "template": "centbeeAlt",
+          "path": "m/44'/0'/1'/0/0",
+          "address": "12UMu1iAiC8n6Y39BTVyBAJmPv2fhJYRF6"
+        },
+        {
+          "template": "centbeeAlt",
+          "path": "m/44'/0'/1'/0/1",
+          "address": "1MWKV71xP53G7uhHT1pkp8o4G9tXcbv3PQ"
+        },
+        {
+          "template": "centbeeAlt",
+          "path": "m/44'/0'/1'/0/199",
+          "address": "1bgXZ7SM3hBMwC6Yte1GJvagVd8kS2ExL"
+        },
+        {
+          "template": "centbeeAlt",
+          "path": "m/44'/0'/1'/1/0",
+          "address": "16mzUEF9tiueDvHmJoYt6CtKkxkPgdhzW4"
+        },
+        {
+          "template": "centbeeAlt",
+          "path": "m/44'/0'/1'/1/1",
+          "address": "1nG4HTqaxNF1QWSabT7qX6eYhsUEudQ1L"
+        },
+        {
+          "template": "centbeeAlt",
+          "path": "m/44'/0'/1'/1/199",
+          "address": "1EcExiPjzNGmAFP8WMaKMtDXumaaFPpLg3"
+        },
+        {
+          "template": "rock",
+          "path": "m/0'/0/0",
+          "address": "1DTuMTtCQNpHTnesGAt8A1YgPWogiMkRhi"
+        },
+        {
+          "template": "rock",
+          "path": "m/0'/0/1",
+          "address": "1GsUWHgp4iCWv6ecAQ6uQgp4d9rUebvTjn"
+        },
+        {
+          "template": "rock",
+          "path": "m/0'/0/199",
+          "address": "16Y8cWkN9taChgfQPXA2iRuy7TVEFF4sGq"
+        },
+        {
+          "template": "rock",
+          "path": "m/0'/1/0",
+          "address": "1ZHpCXypfVMTDfVqn6Hws5BTSBLuLVek2"
+        },
+        {
+          "template": "rock",
+          "path": "m/0'/1/1",
+          "address": "15YYn2DZSc1S3pmks7DghyGua557e7AY6C"
+        },
+        {
+          "template": "rock",
+          "path": "m/0'/1/199",
+          "address": "14i6diStfwEdFpavMXrpZSmQC1zmvsXjHi"
+        },
+        {
+          "template": "twetch",
+          "path": "m/0/0",
+          "address": "1Cn1dSWWKHPANXJRG6nZkxie5W1aT1q8FT"
+        },
+        {
+          "template": "twetch",
+          "path": "m/0/1",
+          "address": "1KiuvFWLLrZU3rJW5ipMi1KqmQCcTYqVvg"
+        },
+        {
+          "template": "twetch",
+          "path": "m/0/199",
+          "address": "1Dj7pMxmwkNiJgBWmkFpJ1dj9gSrySDghS"
+        },
+        {
+          "template": "twetch",
+          "path": "m/1/0",
+          "address": "1H1k2NiR2um7FRsM1bqZ1w5tqmH1DrRKhn"
+        },
+        {
+          "template": "twetch",
+          "path": "m/1/1",
+          "address": "19ZfUACFopxN8DEXCzc4oE1buFqi842ioU"
+        },
+        {
+          "template": "twetch",
+          "path": "m/1/199",
+          "address": "19DUX2Fpav3fY8w9HLgMs9nYL3QbFp3hTx"
+        },
+        {
+          "template": "electrumStd",
+          "path": "m/0/0",
+          "address": "1EBpPpKVx95mJnYioXwRhk3MhpGR9fGWsa"
+        },
+        {
+          "template": "electrumStd",
+          "path": "m/0/1",
+          "address": "175t4VPUhaUM7nupxfdVkneCBvfhijXQKn"
+        },
+        {
+          "template": "electrumStd",
+          "path": "m/0/199",
+          "address": "1PFbggeg9GDCkjn5wxfutrSmSSoxcPLhoy"
+        },
+        {
+          "template": "electrumStd",
+          "path": "m/1/0",
+          "address": "14RX33bpr1RQoz5NzBHGyXgDAAEEa78ujy"
+        },
+        {
+          "template": "electrumStd",
+          "path": "m/1/1",
+          "address": "1EjHevxuE92YvubHyYSmAuDytiY8wke6nz"
+        },
+        {
+          "template": "electrumStd",
+          "path": "m/1/199",
+          "address": "19CkhJWVtYctWmLx7cGnMSExcoRygdL5UU"
+        },
+        {
+          "template": "bsv236a2",
+          "path": "m/44'/236'/2'/0/0",
+          "address": "1GcGdyCBk7erHurv5HkjnVNRLiASuqxDJt"
+        },
+        {
+          "template": "bsv236a2",
+          "path": "m/44'/236'/2'/0/1",
+          "address": "1Cb3fcGGAwACwzbbkwzyAkJisyKZSHuNJ6"
+        },
+        {
+          "template": "bsv236a2",
+          "path": "m/44'/236'/2'/0/199",
+          "address": "1CaQ7AEJg7FuLR2mtJ1rwNneLxTZMRGYrq"
+        },
+        {
+          "template": "bsv236a2",
+          "path": "m/44'/236'/2'/1/0",
+          "address": "1AKZz22aNvyCWqAU3aWpDFjwBtmGhgUcY9"
+        },
+        {
+          "template": "bsv236a2",
+          "path": "m/44'/236'/2'/1/1",
+          "address": "1HiXZthCAu6E79ysK2MyigT61aLH685v3g"
+        },
+        {
+          "template": "bsv236a2",
+          "path": "m/44'/236'/2'/1/199",
+          "address": "1382euf5Y2saREnHNjKcE41mo28vqnUnEn"
+        },
+        {
+          "template": "bip44a2",
+          "path": "m/44'/0'/2'/0/0",
+          "address": "1NwV6F8jBa3G3pSk3nnF2fbq77S9erBuw6"
+        },
+        {
+          "template": "bip44a2",
+          "path": "m/44'/0'/2'/0/1",
+          "address": "1AFfEchwPayvitT9dteLokemN4mcUYo88E"
+        },
+        {
+          "template": "bip44a2",
+          "path": "m/44'/0'/2'/0/199",
+          "address": "1Da4kjEU8PfNS1nvX68T8HtTEToLM68hte"
+        },
+        {
+          "template": "bip44a2",
+          "path": "m/44'/0'/2'/1/0",
+          "address": "14VbaBome2mEL9onLr8WkHhnVwuGUcckAB"
+        },
+        {
+          "template": "bip44a2",
+          "path": "m/44'/0'/2'/1/1",
+          "address": "1G3j7TW6dPMC6cGDwsGBuKTKFmGcxQQXAF"
+        },
+        {
+          "template": "bip44a2",
+          "path": "m/44'/0'/2'/1/199",
+          "address": "1JyBmRxA1UaQvAqbmWCJFTiKNRc4qFQ5xP"
+        },
+        {
+          "template": "kallubi",
+          "path": "kallubi",
+          "address": "1CVn8kbADnGYEMaVikkFHwUuMkqmDvuwEQ"
+        },
+        {
+          "template": "handcash1",
+          "path": "m/0'",
+          "address": "18u6nCpqcb3iacLHz6XdDL9Sgm9ogddVa9"
+        },
+        {
+          "template": "legacyAcc0",
+          "path": "m/44'/0'/0'",
+          "address": "1BmRjJJysxxmbnnBhZxWGPn1P1spkq77GK"
+        },
+        {
+          "template": "legacyAcc236",
+          "path": "m/44'/236'/0'",
+          "address": "1NTigrv8Yu6MFu3bwYz5qLnDEZSShoXFHr"
+        },
+        {
+          "template": "legacyHard",
+          "path": "m/44'/0'/0'/0'/0'",
+          "address": "197hxnJsfitBd1q74Qu41tDCUYmRsqyBB8"
+        },
+        {
+          "template": "legacy000",
+          "path": "m/0'/0'/0'",
+          "address": "1HVwtWEewsezWwKopj2pnfkYCVcGqzC2qn"
+        }
+      ],
+      "comment": "Extra-Wort/PIN, z. B. Centbee-PIN"
+    },
+    {
+      "passphrase": "",
+      "network": "test",
+      "rows": [
+        {
+          "template": "bip44",
+          "path": "m/44'/0'/0'/0/0",
+          "address": "n1M8ZVQtL7QoFvGMg24D6b2ojWvFXCGpoS"
+        },
+        {
+          "template": "bip44",
+          "path": "m/44'/0'/0'/0/1",
+          "address": "mqG5gik9qo6ESfGDF8PX4BsfXFACgVnMBM"
+        },
+        {
+          "template": "bip44",
+          "path": "m/44'/0'/0'/0/199",
+          "address": "n2ctz48V35mUbgn9CQcjf936nakfiTogqy"
+        },
+        {
+          "template": "bip44",
+          "path": "m/44'/0'/0'/1/0",
+          "address": "mxZFPJ1Nfwa5sGffCmhtJyHoX3ParNiL3D"
+        },
+        {
+          "template": "bip44",
+          "path": "m/44'/0'/0'/1/1",
+          "address": "miSHFb5GLZ4P4xNnGCo88ivULL6EPyd49q"
+        },
+        {
+          "template": "bip44",
+          "path": "m/44'/0'/0'/1/199",
+          "address": "mrKfTSt561R1LgFPoctynid2y4S8FLcLpz"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/0/0",
+          "address": "mycHrh2o8UWnXM3Qk218KvMSSM8FWgNxFH"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/0/1",
+          "address": "mtDoCVz5ZzZfBu8jr9yzsodsWUM4Fc7Q14"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/0/199",
+          "address": "mn8ze92uunDqafD34WJ6L8NA9Nfr7RVsVj"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/1/0",
+          "address": "mgbDYw1XgFLEmPDrgEqtx91cmXVjPGg6un"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/1/1",
+          "address": "mwgxkbe9DDLNqZxGt4U8fhmYNWc1P4Wxvq"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/1/199",
+          "address": "msY2Q95Ko7mQKkdkWxvqBFUBm4WXysjtuA"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/2/0",
+          "address": "mhTPLx5tGnQpeKpmwfVa5CAtcdh9UhRZJJ"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/2/1",
+          "address": "mqDDPUHxHiJGcdgcRob9Qs8SwPrs5N6B48"
+        },
+        {
+          "template": "bsv236",
+          "path": "m/44'/236'/0'/2/199",
+          "address": "muBgsM9sESZyXg9EVaf92zbGFGfMeTizeT"
+        },
+        {
+          "template": "yoursOrd",
+          "path": "m/44'/236'/1'/0/0",
+          "address": "moL96tWo6Vyuw27VJA3dyFfNnQ56wQ8AJ1"
+        },
+        {
+          "template": "yoursOrd",
+          "path": "m/44'/236'/1'/0/1",
+          "address": "mjvSxw1qwoXuagALzdcRx5MWpL2p9J1w3Q"
+        },
+        {
+          "template": "yoursOrd",
+          "path": "m/44'/236'/1'/0/199",
+          "address": "n4R4JyUFA5kJVMYEakR9GDnRa8k6ofg8tH"
+        },
+        {
+          "template": "yoursOrd",
+          "path": "m/44'/236'/1'/1/0",
+          "address": "mjXCzZFUxksNf8bEt5Au9kXd3vCNtwNPMw"
+        },
+        {
+          "template": "yoursOrd",
+          "path": "m/44'/236'/1'/1/1",
+          "address": "mt4dN83muFiVDGESpms3bVvdvAEVhHu7g1"
+        },
+        {
+          "template": "yoursOrd",
+          "path": "m/44'/236'/1'/1/199",
+          "address": "mrnU9XRVrvSQ9RtGfWp7VkwQy6hNBYQzL2"
+        },
+        {
+          "template": "yoursId",
+          "path": "m/0'/236'/0'/0/0",
+          "address": "mkzcGVCSjvqUifLG2PYDPXrZBWCSvygEBE"
+        },
+        {
+          "template": "yoursId",
+          "path": "m/0'/236'/0'/0/1",
+          "address": "mhiW8MsMJuibJcgDdiLyMr1iGshLMDgxkp"
+        },
+        {
+          "template": "yoursId",
+          "path": "m/0'/236'/0'/0/199",
+          "address": "mgSNLEe7ABx8xYR9H6A516YHDi8azXXtr4"
+        },
+        {
+          "template": "bch145",
+          "path": "m/44'/145'/0'/0/0",
+          "address": "mgHTPiJDAkm6zQPxeNDFQZZHJCbGBYdRkC"
+        },
+        {
+          "template": "bch145",
+          "path": "m/44'/145'/0'/0/1",
+          "address": "mnimKn1j9KQZiPqNrwxbF6uR8hiU2tJ4Vr"
+        },
+        {
+          "template": "bch145",
+          "path": "m/44'/145'/0'/0/199",
+          "address": "mpj7RLR6zsmzFYx1G6WUuoaNuCZEThDGUw"
+        },
+        {
+          "template": "bch145",
+          "path": "m/44'/145'/0'/1/0",
+          "address": "mzU2mL3zjaRp7KjPvA25wABLtGXdmZE5Ue"
+        },
+        {
+          "template": "bch145",
+          "path": "m/44'/145'/0'/1/1",
+          "address": "mzLnA2K4m6LuZMzKS97QRbdxce4gNqADax"
+        },
+        {
+          "template": "bch145",
+          "path": "m/44'/145'/0'/1/199",
+          "address": "mpmteTVoTsb7twTz3kADB2AdDCJqqtY6EW"
+        },
+        {
+          "template": "centbee",
+          "path": "m/44'/0/0/0",
+          "address": "moGiGyTWU9CCxZiZihsCkjDxKf1EqggnUm"
+        },
+        {
+          "template": "centbee",
+          "path": "m/44'/0/0/1",
+          "address": "msfPYBBhPSkF3ZdTUtXvJSvMqvDydxj38Z"
+        },
+        {
+          "template": "centbee",
+          "path": "m/44'/0/0/199",
+          "address": "mvvH1eoS8uYoJr4H8CE2KA1t8inHPFLGr3"
+        },
+        {
+          "template": "centbee",
+          "path": "m/44'/0/1/0",
+          "address": "mvhdwZsHefboaiFVaEQh25b91xvBRrKoKt"
+        },
+        {
+          "template": "centbee",
+          "path": "m/44'/0/1/1",
+          "address": "mtbb5QeaxeRYSoWd4ccF78qHBezKW26AyU"
+        },
+        {
+          "template": "centbee",
+          "path": "m/44'/0/1/199",
+          "address": "n3vP2BdNSpD9QRJBNmkwqeygEMasw2EbvL"
+        },
+        {
+          "template": "centbeeAlt",
+          "path": "m/44'/0'/1'/0/0",
+          "address": "mkMruXbJUAWWaBbsLmA5JNeVksMiwruoY9"
+        },
+        {
+          "template": "centbeeAlt",
+          "path": "m/44'/0'/1'/0/1",
+          "address": "mw76wTDseG4GQPsrBbGYuQK8yBfRsVyHcE"
+        },
+        {
+          "template": "centbeeAlt",
+          "path": "m/44'/0'/1'/0/199",
+          "address": "mxmXndjkmX98M5dKhsk9gMHL9w6bGVrkmj"
+        },
+        {
+          "template": "centbeeAlt",
+          "path": "m/44'/0'/1'/1/0",
+          "address": "mtChBJZhLxHD3q5ksie63K4cExutwBawjr"
+        },
+        {
+          "template": "centbeeAlt",
+          "path": "m/44'/0'/1'/1/1",
+          "address": "muSDjWKN4VPLyJ16dL72kRJ7PEpnS9DsqE"
+        },
+        {
+          "template": "centbeeAlt",
+          "path": "m/44'/0'/1'/1/199",
+          "address": "muPkuYsmMFPGKKWLy2yX76eWAsqUFrft19"
+        },
+        {
+          "template": "rock",
+          "path": "m/0'/0/0",
+          "address": "mme4JHwCef6B7Zp7tr4tpegvsDuy4ndy8d"
+        },
+        {
+          "template": "rock",
+          "path": "m/0'/0/1",
+          "address": "mqaw5JPy2RHBh1NcPoyUZXpq8xXLCYrg4p"
+        },
+        {
+          "template": "rock",
+          "path": "m/0'/0/199",
+          "address": "mm2ad4xBkUznnduXKC4c4BtJRRbNWv2w3g"
+        },
+        {
+          "template": "rock",
+          "path": "m/0'/1/0",
+          "address": "n2PbnJGV9n2eRNqSTjqxX784amnXyp4FvW"
+        },
+        {
+          "template": "rock",
+          "path": "m/0'/1/1",
+          "address": "mqKmhdPZXGKQf3WDwYdR2kecRfK5tMgT7Y"
+        },
+        {
+          "template": "rock",
+          "path": "m/0'/1/199",
+          "address": "mum6wpssea4p7r2nVjcGdmUT6vP9sfLXPn"
+        },
+        {
+          "template": "twetch",
+          "path": "m/0/0",
+          "address": "miEUQGydBkSwGEUKMdrUd4Tr1BmZRbQ56F"
+        },
+        {
+          "template": "twetch",
+          "path": "m/0/1",
+          "address": "n4gRh7toCbhvZvQjYkKsSga2QfkBWWkHAV"
+        },
+        {
+          "template": "twetch",
+          "path": "m/0/199",
+          "address": "miE2n53jTDPMJPeD1t4sTyeXYCqkiSDufz"
+        },
+        {
+          "template": "twetch",
+          "path": "m/1/0",
+          "address": "mn6Fi9pteo4CZUqA42CWGGsMgt4gHwWb6n"
+        },
+        {
+          "template": "twetch",
+          "path": "m/1/1",
+          "address": "moEoGYgz7czuzvV9tquF4Ka2hx3fsDA2s6"
+        },
+        {
+          "template": "twetch",
+          "path": "m/1/199",
+          "address": "mgbKQpB6sx4N7bDbv5ktXaEtMarr9uaS68"
+        },
+        {
+          "template": "electrumStd",
+          "path": "m/0/0",
+          "address": "n2tiBwrzMwvXQwf7mxPUpqpNRwdyxwbNqT"
+        },
+        {
+          "template": "electrumStd",
+          "path": "m/0/1",
+          "address": "mnq9rE9wvTkeYZjykRBnjQ5hpy5tQFS2VC"
+        },
+        {
+          "template": "electrumStd",
+          "path": "m/0/199",
+          "address": "mvcrUPPN1zoFE24Z68HXMrFPzCZ9GqMRH2"
+        },
+        {
+          "template": "electrumStd",
+          "path": "m/1/0",
+          "address": "myxcHbSfyKnmcN56xjzghckzx95XfYa75v"
+        },
+        {
+          "template": "electrumStd",
+          "path": "m/1/1",
+          "address": "mvxj7W7TKvfb1TiXoqkAzTnGdU8ie5Rmrv"
+        },
+        {
+          "template": "electrumStd",
+          "path": "m/1/199",
+          "address": "mo6J3ZQ6cgjeRguRqzXJbq1bsKiR6Df9Qe"
+        },
+        {
+          "template": "bsv236a2",
+          "path": "m/44'/236'/2'/0/0",
+          "address": "mwfm2P3QWmCBgTP2Mc4Ab5eWKstrMy55wo"
+        },
+        {
+          "template": "bsv236a2",
+          "path": "m/44'/236'/2'/0/1",
+          "address": "myS7W8UKmScR3KpAeqnYWdAfPWjZ2JMy6W"
+        },
+        {
+          "template": "bsv236a2",
+          "path": "m/44'/236'/2'/0/199",
+          "address": "moRUi7UhnyNZa3HDC1FPTKxD82NRGXkGwG"
+        },
+        {
+          "template": "bsv236a2",
+          "path": "m/44'/236'/2'/1/0",
+          "address": "mtGBSxQNv45RFE6pPPTw4KhrnTJDDU3UiU"
+        },
+        {
+          "template": "bsv236a2",
+          "path": "m/44'/236'/2'/1/1",
+          "address": "mmH6RJNEMNoyHfN6sPXCZzC6jBM1gdsfV8"
+        },
+        {
+          "template": "bsv236a2",
+          "path": "m/44'/236'/2'/1/199",
+          "address": "mvmWm2Rc4fK7vtBcvABCPjNH4psP87nySn"
+        },
+        {
+          "template": "bip44a2",
+          "path": "m/44'/0'/2'/0/0",
+          "address": "mkXDPUVjWsC7pYaCMHqCoCTYKGogiZ7LwQ"
+        },
+        {
+          "template": "bip44a2",
+          "path": "m/44'/0'/2'/0/1",
+          "address": "myJKZekrDT3WACTJ527id5SATaD5q9S3yP"
+        },
+        {
+          "template": "bip44a2",
+          "path": "m/44'/0'/2'/0/199",
+          "address": "mjDtmtt7huB1wFufmXLv4Eabjr7mPisi4A"
+        },
+        {
+          "template": "bip44a2",
+          "path": "m/44'/0'/2'/1/0",
+          "address": "mgynAWwdwn9VyySdaoTgEzUdQHLZFHQjcS"
+        },
+        {
+          "template": "bip44a2",
+          "path": "m/44'/0'/2'/1/1",
+          "address": "mjd4tTLMqnXxctEKi2gDyu2vrDCzkMZRJm"
+        },
+        {
+          "template": "bip44a2",
+          "path": "m/44'/0'/2'/1/199",
+          "address": "mwx1y7NW5dgJgWqFuCnd9Ybey6rk3e2aRN"
+        },
+        {
+          "template": "kallubi",
+          "path": "kallubi",
+          "address": "mnfJXtP8zoqiVoYwoVc7rjXbdum38QtsA9"
+        },
+        {
+          "template": "handcash1",
+          "path": "m/0'",
+          "address": "mjk4JFJkYkJ6APM3sAyHkEjcFCYVshdmbx"
+        },
+        {
+          "template": "legacyAcc0",
+          "path": "m/44'/0'/0'",
+          "address": "mqSBCGKjn9JFVKQcMdHtw4pL42qx6G15xr"
+        },
+        {
+          "template": "legacyAcc236",
+          "path": "m/44'/236'/0'",
+          "address": "mzScqyzWcpDJkBYh2CgTSpdwxGNMdP6CyL"
+        },
+        {
+          "template": "legacyHard",
+          "path": "m/44'/0'/0'/0'/0'",
+          "address": "msXGPR7vWZMDZokcaeystt6GFfpuDFs3Cg"
+        },
+        {
+          "template": "legacy000",
+          "path": "m/0'/0'/0'",
+          "address": "mmBTogRnZoFsfGwXSL7CuN8Vkzs876FJh2"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+# Kallubi BSV Wallet – AppArmor-Profil für das AppImage (Ubuntu 24.04+ / 26.04).
+# Erlaubt User-Namespaces NUR für die Kallubi-AppImage-Datei, damit die Chromium-Sandbox AN bleibt
+# (ohne --no-sandbox). Einmalig:
+#   1. AppImage nach ~/Apps legen (Pfad unten bei Bedarf anpassen, @{HOME} = dein Home-Ordner).
+#   2. sudo cp kallubi-appimage.apparmor /etc/apparmor.d/kallubi-appimage
+#   3. sudo apparmor_parser -r /etc/apparmor.d/kallubi-appimage
+abi <abi/4.0>,
+include <tunables/global>
+
+profile kallubi-appimage @{HOME}/Apps/Kallubi-BSV-Wallet-*-linux-x64.AppImage flags=(unconfined) {
+  userns,
+  include if exists <local/kallubi-appimage>
+}

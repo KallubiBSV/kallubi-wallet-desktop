@@ -1,0 +1,343 @@
+{
+ "source": "GET https://api.changenow.io/v2/exchange/currencies?active=true&flow=standard",
+ "fetched": "2026-12-02",
+ "totalActive": 866,
+ "rows": [
+  {
+   "ticker": "btc",
+   "network": "btc",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Bitcoin"
+  },
+  {
+   "ticker": "eth",
+   "network": "eth",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Ethereum"
+  },
+  {
+   "ticker": "usdt",
+   "network": "eth",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Tether (ERC20)"
+  },
+  {
+   "ticker": "usdt",
+   "network": "trx",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Tether (TRC20)"
+  },
+  {
+   "ticker": "usdt",
+   "network": "bsc",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Tether (Binance Smart Chain)"
+  },
+  {
+   "ticker": "usdt",
+   "network": "sol",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Tether (SOL)"
+  },
+  {
+   "ticker": "usdt",
+   "network": "matic",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Tether (Polygon)"
+  },
+  {
+   "ticker": "usdt",
+   "network": "arbitrum",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Tether (Arbitrum One)"
+  },
+  {
+   "ticker": "usdt",
+   "network": "op",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Tether (Optimism)"
+  },
+  {
+   "ticker": "usdt",
+   "network": "avaxc",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Tether (AVAX C-CHAIN)"
+  },
+  {
+   "ticker": "usdt",
+   "network": "ton",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": true,
+   "name": "Tether USD (TON)"
+  },
+  {
+   "ticker": "usdc",
+   "network": "eth",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "USD Coin"
+  },
+  {
+   "ticker": "usdc",
+   "network": "sol",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "USD Coin (SOL)"
+  },
+  {
+   "ticker": "usdc",
+   "network": "bsc",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "USD Coin"
+  },
+  {
+   "ticker": "usdc",
+   "network": "matic",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "USD Coin (Polygon)"
+  },
+  {
+   "ticker": "usdc",
+   "network": "arbitrum",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "USD Coin (Arbitrum One)"
+  },
+  {
+   "ticker": "usdc",
+   "network": "base",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "USD Coin (Base)"
+  },
+  {
+   "ticker": "usdc",
+   "network": "op",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "USD Coin (Optimism)"
+  },
+  {
+   "ticker": "usdc",
+   "network": "avaxc",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "USD Coin (AVAX C-CHAIN)"
+  },
+  {
+   "ticker": "dai",
+   "network": "eth",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Dai"
+  },
+  {
+   "ticker": "bnb",
+   "network": "bsc",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "BNB Smart Chain"
+  },
+  {
+   "ticker": "sol",
+   "network": "sol",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Solana"
+  },
+  {
+   "ticker": "xrp",
+   "network": "xrp",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": true,
+   "name": "Ripple"
+  },
+  {
+   "ticker": "doge",
+   "network": "doge",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Dogecoin"
+  },
+  {
+   "ticker": "trx",
+   "network": "trx",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "TRON"
+  },
+  {
+   "ticker": "ada",
+   "network": "ada",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Cardano"
+  },
+  {
+   "ticker": "ltc",
+   "network": "ltc",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Litecoin"
+  },
+  {
+   "ticker": "bch",
+   "network": "bch",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Bitcoin Cash"
+  },
+  {
+   "ticker": "avax",
+   "network": "cchain",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Avalanche (C-Chain)"
+  },
+  {
+   "ticker": "matic",
+   "network": "matic",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Polygon (Matic Mainnet)"
+  },
+  {
+   "ticker": "dot",
+   "network": "assethub",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Polkadot AssetHub"
+  },
+  {
+   "ticker": "link",
+   "network": "eth",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Chainlink"
+  },
+  {
+   "ticker": "xlm",
+   "network": "xlm",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": true,
+   "name": "Stellar"
+  },
+  {
+   "ticker": "ton",
+   "network": "ton",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": true,
+   "name": "Gram (ex Ton/TonCoin)"
+  },
+  {
+   "ticker": "atom",
+   "network": "atom",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": true,
+   "name": "Cosmos"
+  },
+  {
+   "ticker": "etc",
+   "network": "etc",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Ethereum Classic"
+  },
+  {
+   "ticker": "eth",
+   "network": "arbitrum",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Ethereum (Arbitrum)"
+  },
+  {
+   "ticker": "eth",
+   "network": "base",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Ethereum (Base)"
+  },
+  {
+   "ticker": "uni",
+   "network": "eth",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Uniswap"
+  },
+  {
+   "ticker": "dash",
+   "network": "dash",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Dash"
+  },
+  {
+   "ticker": "zec",
+   "network": "zec",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Zcash"
+  },
+  {
+   "ticker": "sui",
+   "network": "sui",
+   "buy": true,
+   "sell": true,
+   "isExtraIdSupported": false,
+   "name": "Sui"
+  }
+ ]
+}

@@ -1,0 +1,51 @@
+{
+  "generator": "Shipped desktop 1.0.3 baseline (git 0dc0c03 wallet-store.cjs); v1 = same code with N=16384 and v:1 (old layout)",
+  "abandon": "abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon abandon about",
+  "entries": [
+    {
+      "label": "desktop v2 shipped",
+      "password": "altes-pw8!",
+      "mode": "bip44",
+      "path": "m/44'/0'/0'/0/0",
+      "address": "1LqBGSKuX5yYUonjxT5qGfpUsXKYYWeabA",
+      "passphrase": "",
+      "enc": {
+        "v": 2,
+        "salt": "d2c8f4fc70184bf4aef5030566196716",
+        "iv": "6f0e8fff95baed2797ea9f07",
+        "tag": "3033f2717c302953716454dcdcb11331",
+        "data": "83a94b9b635ef9071c8e873733d96a2a5541dc8832a3462de3ddbe4fe946de1ced5f3614c0f2506f856dcfff8765f3e0389f01c2d3c13f13ace44b7d2ff3cc95c0e5cff0b055f96d7df602aeccbb995d4b5fc94a0da9966dd8a831bd524ab9c93cfd6637c48c37868e9a6645d5a2a855b50918960e41271abf3237b5b2b515a4ae4ae413b3ce6bb468597bc71d3786cc36e94c1e4ffe48c01e4d198e5f794e430563894d89f5a8b27ada0d321ca4d96946bc3e86b700238daaf04eb7665c42f218d65d2b2fe2d136d7c677e71f5ee526bdace69505e8771545e1ad8e7f28e9345040c560bca32586f72b8cdf818d3bcb3752a6e10fcd334ec1f7d35e1fecb707946c507fd2b912c1ee7299f07842819690ce4290dbb6ce97c1d694705c0918c89fe99567ba2f132807a3174b2f8fdba3fe341881a5"
+      }
+    },
+    {
+      "label": "desktop v1 (N=16384)",
+      "password": "altes-pw8!",
+      "mode": "kallubi",
+      "path": "kallubi",
+      "address": "189MEqJABnQTih5L5vdk2pKGmvALBdvgp6",
+      "passphrase": "",
+      "enc": {
+        "v": 1,
+        "salt": "2bd19962fc35ca3f8664a9a1aef14c3b",
+        "iv": "5dd574453fb1998d75d6947b",
+        "tag": "a50bc7c877e4f803faa50e7cb1743c2a",
+        "data": "31d91bd9b9edd6fd2e5e485f49245618b1428512ae59733c664584e6a12d7db9eb96af38f5705b4efb238495d9bb36e5ae8e0b744345cae9a5c3ef4838f4f513db7b149a0eca9835dc9a0eb5444bb772d12fc7ff2b199396434f52c4362ee54d021cadb174731879f608279248461af89d0d81d974f4386eaac5ef26167c464a702b7c62ef89e1be168c970cadac52a2a091d7f86b67c992c51e48855959e655aff99b1911b008b7d888f354cb581cec7d55d1014b72b5a4b997bcbd75ec5801949149128183a7d9a879108416f02ada2166fec982db955cecff8d46e4614fbc11390b55876d2a148af789b0bf6d5dc859601673c8707888a177781c3f84be145cb8193fea5ea1755da339282556bb583706d816f98ec53da4a22db8834e6490076cf896efc5c0d29ed05ba4ac573c"
+      }
+    },
+    {
+      "label": "desktop v2 exodus-path with extra word",
+      "password": "ein-langes-pw-2026",
+      "mode": "bip44",
+      "path": "m/44'/236'/0'/0/0",
+      "address": "1Cm4y6LCAKc8HYQJdTg9e3ZffNQVUQ1tMQ",
+      "passphrase": "extra",
+      "enc": {
+        "v": 2,
+        "salt": "4069be3a0109fd9996ef575d228a2f53",
+        "iv": "e8e75fee4de71b25cbd993b2",
+        "tag": "d2ae914d8b618f6f4944507a3d4d5d3c",
+        "data": "ea2214c6da5e60b6504dfa1d36a3c10d3365ba7dde140666dbc0cce199de539c96b8d75ec0da78b4eb0e08432d8c30269f61f77606374f10052de55eb8d71bc623028ebcb68353be2a634b048e2a2ff9062c81abe7aeff0ed01b6e07aa9b19e740707ce284a6cc7e9603354c419f7d115ee5e697df9c580e26979c748da7aaed84c2c7de7a87f06e957215afcae762aa0f717c85d99b707b1912209f8ee3fa084238660c1c24f83389772dc76ba5a3dcf18455b0160b3ab23731cd2bb0b5841efada1c65511f6900555ae5c78cd0574daffd4682336f64faf3f10868fd5cb4059afc82e836baea292602aee3640549d18a6cf9369ee96757346883bb4090fe05aa2cf2e9e5d440953a1d0e51e75539eb140e0ca00af69add91be6b0a16f108abceb2e3d76b3a6ed9f89abf6829bdf275e8e0669067266271b6c44889"
+      }
+    }
+  ]
+}

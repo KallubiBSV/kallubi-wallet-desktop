@@ -1,0 +1,2 @@
+/* RC2 (N8): Kamera-Text auf Deutsch (macOS fragt beim ersten Scannen) */
+"NSCameraUsageDescription" = "Kallubi nutzt die Kamera nur zum Scannen von QR-Codes (Adressen, Offline-Signatur). Es werden keine Bilder gespeichert oder gesendet.";

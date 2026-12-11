@@ -1,0 +1,52 @@
+
+*.AppImage
+apply-sweep-102.js
+*.bak
+*.bak*
+*.bak-*
+*.blockmap
+builder-debug.yml
+builder-effective-config.yaml
+# dependencies & build
+dist/
+*.dmg
+.DS_Store
+# editor / OS
+*.enc.json
+*.enc.json*
+.env
+.env.*
+*.exe
+.idea/
+.kallubi-bsv-wallet/
+linux-unpacked/
+# local wallet secrets — NEVER commit
+*.log
+# logs
+mac/
+*.mnemonic
+node_modules/
+npm-debug.log*
+out/
+*seed*
+# r5: Prüf-Code (keine Seed-Daten) – muss ins Repo
+!wallet-seedcheck.cjs
+*.snap
+step*.mjs
+*.swp
+test-core.mjs
+testnet-wallet.json
+Thumbs.db
+timelocks.json
+# user data copies
+.vscode/
+wallet.enc.json
+wallets/
+wallets-index*.json
+wallets-index.json
+wallets-index-main.json
+*.wif
+win-unpacked/
+yarn-debug.log*
+yarn-error.log*
+screens-offline/
