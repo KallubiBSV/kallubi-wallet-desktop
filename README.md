@@ -47,7 +47,7 @@ Keys never leave the device. Balance, coins and history are looked up over HTTPS
 Needs Node.js 20+ and npm.
 
 ```bash
-git clone https://github.com/KallubiBSV/kallubi-wallet-desktop.git
+git clone https://github.com/Kallubi/kallubi-wallet-desktop.git
 cd kallubi-wallet-desktop
 npm ci
 npm start
